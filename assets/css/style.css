@@ -2084,3 +2084,229 @@ a {
         -webkit-print-color-adjust: exact;
     }
 }
+
+/* =====================================
+   PENGATURAN
+===================================== */
+
+/* Kartu utama */
+.setting-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 22px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(61, 36, 25, 0.06);
+    box-sizing: border-box;
+}
+
+/* Judul bagian */
+.setting-card .setting-heading {
+    margin-bottom: 25px;
+}
+
+.setting-card .setting-heading h2 {
+    color: #3d2419;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 7px;
+}
+
+.setting-card .setting-heading p {
+    color: #9a8472;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =====================================
+   PROFIL PENGGUNA
+===================================== */
+
+.setting-card .profile-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.setting-card .profile-avatar {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #6b422d;
+    color: #fff8ed;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.setting-card .profile-info h3 {
+    color: #3d2419;
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+.setting-card .profile-info span {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #f5e9da;
+    color: #805337;
+    font-size: 12px;
+}
+
+/* Garis pemisah */
+.setting-card .setting-divider {
+    height: 1px;
+    background: #eee4d7;
+    border: none;
+    margin: 25px 0;
+}
+
+/* =====================================
+   DETAIL PENGGUNA
+===================================== */
+
+.setting-card .setting-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.setting-card .setting-detail div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.setting-card .setting-detail span {
+    color: #9a8472;
+    font-size: 12px;
+}
+
+.setting-card .setting-detail strong {
+    color: #594638;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   FORM PENGATURAN
+===================================== */
+
+.setting-card .setting-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 650px;
+}
+
+.setting-card .setting-form label {
+    margin-top: 10px;
+    color: #5b3928;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.setting-card .setting-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddcbb5;
+    border-radius: 7px;
+    background: #fffdf9;
+    color: #3d2419;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+.setting-card .setting-form input:focus {
+    border-color: #ed7c32;
+    box-shadow: 0 0 0 3px rgba(237, 124, 50, 0.12);
+}
+
+/* Tombol aksi */
+.setting-card .setting-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+/* =====================================
+   PENGATURAN CUSTOMER
+===================================== */
+
+.setting-card .customer-setting {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid #f0e3d4;
+    border-radius: 9px;
+    background: #faf5ee;
+}
+
+.setting-card .customer-setting-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    background: #f5e5d2;
+    color: #805337;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.setting-card .customer-setting-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.setting-card .customer-setting-text h3 {
+    color: #3d2419;
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+.setting-card .customer-setting-text p {
+    color: #9a8472;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 700px) {
+    .setting-card {
+        padding: 17px;
+    }
+
+    .setting-card .setting-detail {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .setting-card .customer-setting {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .setting-card .customer-setting-text {
+        min-width: 180px;
+    }
+}
