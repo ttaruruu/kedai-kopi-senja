@@ -651,3 +651,506 @@ body {
 
 }
 
+
+/* =====================================
+   DASHBOARD MANAJER
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.dashboard-page {
+    display: flex;
+    min-height: 100vh;
+    background: #f4e9d8;
+    color: #3d2419;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 200px;
+    min-width: 200px;
+    min-height: 100vh;
+
+    background: #3d2419;
+    color: #fffaf2;
+
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* BRAND */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 35px;
+    padding: 0 8px;
+}
+
+.sidebar-logo {
+    display: none;
+}
+
+.sidebar-brand h2 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    line-height: 1.1;
+    font-weight: bold;
+    color: #fffaf2;
+}
+
+/* LABEL SIDEBAR */
+
+.sidebar-label {
+    display: none;
+}
+
+/* MENU SIDEBAR */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-menu a {
+    display: block;
+
+    padding: 10px 12px;
+
+    color: #fffaf2;
+    text-decoration: none;
+
+    font-size: 13px;
+    border-radius: 5px;
+
+    transition: 0.2s;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: #ed7c32;
+    color: #ffffff;
+}
+
+/* BAGIAN BAWAH SIDEBAR */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px 8px 5px;
+
+    border-top: 1px solid #745344;
+}
+
+.sidebar-bottom p {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.sidebar-bottom span {
+    display: block;
+    margin-top: 5px;
+
+    font-size: 11px;
+    color: #d9c4b0;
+}
+
+.sidebar-bottom a {
+    display: inline-block;
+    margin-top: 15px;
+
+    color: #fffaf2;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   KONTEN UTAMA
+===================================== */
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+
+    padding: 0;
+
+    background: #f4e9d8;
+}
+
+
+/* =====================================
+   HEADER DASHBOARD
+===================================== */
+
+.dashboard-header {
+    width: 100%;
+    min-height: 65px;
+
+    padding: 15px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ffffff;
+}
+
+.dashboard-header p {
+    display: none;
+}
+
+.dashboard-header h1 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    color: #3d2419;
+}
+
+/* BADGE MANAJER */
+
+.role-badge {
+    padding: 7px 20px;
+
+    background: #ed7c32;
+    color: #ffffff;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   AREA KONTEN DASHBOARD
+===================================== */
+
+/* Memberi ruang pada seluruh isi dashboard */
+
+.dashboard-header ~ * {
+    box-sizing: border-box;
+}
+
+.summary-section,
+.dashboard-grid,
+.stock-section {
+    margin-left: 25px;
+    margin-right: 25px;
+}
+
+
+/* =====================================
+   RINGKASAN PENJUALAN
+===================================== */
+
+.summary-section {
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.summary-section h2 {
+    font-size: 17px;
+    margin-bottom: 15px;
+    color: #3d2419;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.summary-card {
+    min-width: 0;
+
+    padding: 20px;
+
+    background: #ffffff;
+    border: none;
+    border-radius: 9px;
+
+    box-shadow: 0 2px 8px rgba(61, 36, 25, 0.04);
+}
+
+.summary-card p {
+    font-size: 12px;
+    color: #927d6d;
+    margin-bottom: 10px;
+}
+
+.summary-card h3 {
+    font-size: 25px;
+    font-weight: normal;
+    color: #ed7c32;
+
+    margin-bottom: 8px;
+}
+
+.summary-card span {
+    font-size: 11px;
+    color: #68845d;
+}
+
+
+/* =====================================
+   GRAFIK DAN MENU TERLARIS
+===================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+.dashboard-card {
+    min-width: 0;
+    min-height: 330px;
+
+    padding: 22px;
+
+    background: #ffffff;
+    border: none;
+    border-radius: 9px;
+
+    box-shadow: 0 2px 8px rgba(61, 36, 25, 0.04);
+}
+
+.dashboard-card h2 {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+
+    color: #3d2419;
+    margin-bottom: 20px;
+}
+
+.dashboard-card > p {
+    font-size: 12px;
+    color: #927d6d;
+}
+
+
+/* =====================================
+   GRAFIK PENJUALAN
+===================================== */
+
+.chart {
+    height: 230px;
+
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 12px;
+
+    padding: 15px 5px 0;
+}
+
+.chart-item {
+    flex: 1;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    gap: 8px;
+}
+
+.chart-bar {
+    width: 65%;
+    max-width: 42px;
+    min-height: 10px;
+
+    background: #ed7c32;
+    border-radius: 3px 3px 0 0;
+}
+
+.chart-item span {
+    font-size: 10px;
+    color: #927d6d;
+}
+
+
+/* =====================================
+   MENU TERLARIS
+===================================== */
+
+.popular-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid #eee6dd;
+}
+
+.popular-item:last-child {
+    border-bottom: none;
+}
+
+.popular-number {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4e9d8;
+    color: #694735;
+
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.popular-item h3 {
+    flex: 1;
+    font-size: 12px;
+    font-weight: normal;
+    color: #3d2419;
+}
+
+.popular-item p {
+    font-size: 11px;
+    color: #927d6d;
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   STOK MENIPIS
+===================================== */
+
+.stock-section {
+    padding: 22px;
+
+    background: #ffffff;
+    border-radius: 9px;
+}
+
+.stock-section h2 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.stock-section table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.stock-section th,
+.stock-section td {
+    padding: 12px 10px;
+
+    text-align: left;
+
+    border-bottom: 1px solid #eee6dd;
+
+    font-size: 12px;
+}
+
+.stock-section th {
+    color: #927d6d;
+    font-weight: normal;
+}
+
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        width: 180px;
+        min-width: 180px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .dashboard-page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .dashboard-content {
+        width: 100%;
+    }
+
+    .dashboard-header {
+        padding: 15px 20px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 21px;
+    }
+
+    .summary-section,
+    .dashboard-grid,
+    .stock-section {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
+}
