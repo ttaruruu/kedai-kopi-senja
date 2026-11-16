@@ -19,30 +19,10 @@ include 'includes/head.php';
 <div class="dashboard-page">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="sidebar-brand">
-            <div class="sidebar-logo">KS</div>
-            <h2>KEDAI KOPI<br>SENJA</h2>
-        </div>
-
-        <p class="sidebar-label">MENU UTAMA</p>
-
-        <nav class="sidebar-menu">
-            <a href="manajer.php" class="active">Dashboard</a>
-            <a href="#">Data Bahan</a>
-            <a href="#">Data Menu</a>
-            <a href="#">Data Resep</a>
-            <a href="#">Stok Masuk</a>
-            <a href="#">Laporan</a>
-            <a href="#">Pengaturan</a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <p><?= htmlspecialchars($_SESSION['nama']); ?></p>
-            <span>Manajer</span>
-            <a href="logout.php">Keluar</a>
-        </div>
-    </aside>
+    <?php
+$active_page = 'dashboard';
+include 'includes/sidebar.php';
+?>
 
     <!-- KONTEN DASHBOARD -->
     <main class="dashboard-content">
