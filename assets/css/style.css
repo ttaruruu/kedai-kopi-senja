@@ -1,7 +1,35 @@
 
-/* =====================================
-   1. RESET DAN DASAR
-===================================== */
+/* =====================================================
+   KEDAI KOPI SENJA
+   MAIN STYLESHEET - REVISI
+   ===================================================== */
+
+
+/* =====================================================
+   1. RESET & GLOBAL
+   ===================================================== */
+
+:root {
+    --brown-dark: #3d2419;
+    --brown-medium: #694735;
+    --brown-light: #927d6d;
+
+    --cream: #f4e9d8;
+    --cream-light: #fff8ef;
+    --cream-table: #fff3e7;
+
+    --orange: #ed7c32;
+    --orange-hover: #d96825;
+
+    --white: #ffffff;
+    --border: #e8d9c9;
+
+    --green: #68845d;
+    --red: #b74738;
+
+    --shadow: 0 2px 8px rgba(61, 36, 25, 0.05);
+    --radius: 8px;
+}
 
 * {
     margin: 0;
@@ -9,53 +37,98 @@
     box-sizing: border-box;
 }
 
-html,
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     width: 100%;
-    min-height: 100%;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f4e9d8;
-    color: #3d2419;
+    min-height: 100vh;
     overflow-x: hidden;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+
+    background: var(--cream);
+    color: var(--brown-dark);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: Arial, sans-serif;
+    font-size: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    transition: all 0.2s ease;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
 }
 
 
-/* =====================================
-   2. DASHBOARD LAYOUT
-===================================== */
+/* =====================================================
+   2. LAYOUT UTAMA
+   ===================================================== */
 
 .dashboard-page {
     display: flex;
     width: 100%;
     min-height: 100vh;
-    background: #f4e9d8;
+    background: var(--cream);
+}
+
+.main-content,
+.dashboard-content,
+.stock-page {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+
+    padding-bottom: 35px;
+
+    background: var(--cream);
+    color: var(--brown-dark);
 }
 
 
-/* =====================================
+/* =====================================================
    3. SIDEBAR
-===================================== */
+   ===================================================== */
 
 .sidebar {
-    width: 200px;
-    min-width: 200px;
-    min-height: 100vh;
-
-    padding: 22px 12px;
+    position: relative;
 
     display: flex;
     flex-direction: column;
 
-    background: #3d2419;
-    color: #fffaf2;
+    width: 220px;
+    min-width: 220px;
+    min-height: 100vh;
+
+    padding: 25px 14px;
+
+    background: var(--brown-dark);
+    color: var(--white);
 }
 
 .sidebar-brand {
-    margin-bottom: 35px;
-    padding: 0 7px;
+    margin-bottom: 38px;
+    padding: 0 8px;
 }
 
 .sidebar-logo {
@@ -64,13 +137,15 @@ body {
 
 .sidebar-brand h2 {
     font-family: Georgia, serif;
-    font-size: 19px;
-    line-height: 1.15;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: bold;
     color: #fffaf2;
 }
 
 .sidebar-label {
-    margin: 0 8px 12px;
+    margin: 0 9px 12px;
+
     font-size: 10px;
     letter-spacing: 1px;
     color: #c7aa91;
@@ -84,25 +159,29 @@ body {
 
 .sidebar-menu a {
     display: block;
-    padding: 10px 11px;
+    padding: 11px 12px;
+
+    border-radius: 5px;
 
     color: #fffaf2;
     text-decoration: none;
     font-size: 12px;
-
-    border-radius: 5px;
-    transition: background 0.2s, color 0.2s;
 }
 
 .sidebar-menu a:hover,
 .sidebar-menu a.active {
-    background: #ed7c32;
-    color: #ffffff;
+    background: var(--orange);
+    color: var(--white);
+}
+
+.sidebar-menu a:hover {
+    padding-left: 16px;
 }
 
 .sidebar-bottom {
     margin-top: auto;
     padding: 18px 8px 5px;
+
     border-top: 1px solid #745344;
 }
 
@@ -114,6 +193,7 @@ body {
 .sidebar-bottom span {
     display: block;
     margin-top: 5px;
+
     font-size: 11px;
     color: #d9c4b0;
 }
@@ -121,95 +201,231 @@ body {
 .sidebar-bottom a {
     display: inline-block;
     margin-top: 15px;
-    color: #fffaf2;
+
     font-size: 11px;
+    color: #fffaf2;
     text-decoration: none;
 }
 
-
-/* =====================================
-   4. KONTEN UTAMA
-===================================== */
-
-.dashboard-content {
-    flex: 1;
-    min-width: 0;
-    min-height: 100vh;
-
-    padding-bottom: 30px;
-
-    background: #f4e9d8;
+.sidebar-bottom a:hover {
+    color: #f6a56f;
 }
 
 
-/* =====================================
-   5. HEADER
-===================================== */
+/* =====================================================
+   4. HEADER HALAMAN
+   ===================================================== */
 
-.dashboard-header {
+.page-header,
+.dashboard-header,
+.report-page-header {
     width: 100%;
-    min-height: 58px;
+    min-height: 75px;
 
-    padding: 12px 22px;
+    padding: 15px 25px;
+    margin: 0 0 22px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
 
-    background: #ffffff;
+    background: var(--white);
 }
 
-.dashboard-header p {
-    margin-bottom: 5px;
-    font-size: 11px;
-    color: #927d6d;
+.page-header > div,
+.dashboard-header > div,
+.report-page-header > div {
+    min-width: 0;
 }
 
-.dashboard-header h1 {
+.page-header h1,
+.dashboard-header h1,
+.report-page-header h1 {
     font-family: Georgia, serif;
     font-size: 23px;
-    color: #3d2419;
+    font-weight: bold;
+    line-height: 1.3;
+    color: var(--brown-dark);
 }
+
+.page-header p,
+.dashboard-header p,
+.report-page-header p {
+    margin-top: 5px;
+
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--brown-light);
+}
+
+
+/* =====================================================
+   5. ROLE BADGE
+   ===================================================== */
 
 .role-badge {
-    min-width: 100px;
-    padding: 6px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    text-align: center;
-
-    background: #ed7c32;
-    color: #ffffff;
+    min-width: 95px;
+    padding: 7px 15px;
 
     border-radius: 20px;
+
+    background: var(--orange);
+    color: var(--white);
+
     font-size: 11px;
+    white-space: nowrap;
 }
 
 
-/* =====================================
-   6. JARAK KONTEN
-===================================== */
+/* =====================================================
+   6. TOMBOL
+   ===================================================== */
+
+.btn-primary,
+.btn-secondary {
+    min-height: 38px;
+    padding: 0 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 5px;
+
+    font-size: 11px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btn-primary {
+    border: none;
+    background: var(--orange);
+    color: var(--white);
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: var(--orange-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--brown-medium);
+}
+
+.btn-secondary:hover {
+    background: var(--cream-light);
+    border-color: #cbb59f;
+}
+
+
+/* =====================================================
+   7. KARTU UMUM
+   ===================================================== */
+
+.content-card,
+.dashboard-card,
+.stock-section,
+.stock-form-card,
+.form-card,
+.menu-edit-card,
+.table-card {
+    min-width: 0;
+
+    background: var(--white);
+    border: 1px solid #eee4d9;
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.content-card {
+    margin: 0 22px 20px;
+    padding: 22px;
+}
+
+.dashboard-card {
+    padding: 20px;
+}
+
+.content-card h2,
+.dashboard-card h2 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: var(--brown-dark);
+}
+
+.content-card p,
+.dashboard-card p {
+    color: var(--brown-light);
+}
+
+
+/* =====================================================
+   8. JUDUL TABEL DAN KONTEN
+   ===================================================== */
+
+.table-heading,
+.table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.table-heading > div,
+.table-header > div {
+    min-width: 0;
+}
+
+.table-heading h2,
+.table-header h2 {
+    margin-bottom: 6px;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: var(--brown-dark);
+}
+
+.table-heading p,
+.table-header span {
+    font-size: 11px;
+    color: var(--brown-light);
+}
+
+
+/* =====================================================
+   9. DASHBOARD - RINGKASAN
+   ===================================================== */
 
 .summary-section,
 .dashboard-grid,
 .stock-section,
 .table-card {
-    margin-left: 20px;
-    margin-right: 20px;
+    margin-left: 22px;
+    margin-right: 22px;
 }
-
-
-/* =====================================
-   7. RINGKASAN PENJUALAN
-===================================== */
 
 .summary-section {
-    margin-top: 18px;
-    margin-bottom: 18px;
+    margin-top: 22px;
+    margin-bottom: 20px;
 }
 
-.summary-section h2 {
-    font-size: 15px;
-    margin-bottom: 12px;
+.summary-section > h2 {
+    margin-bottom: 13px;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
 }
 
 .summary-grid {
@@ -220,80 +436,68 @@ body {
 
 .summary-card {
     min-width: 0;
-    padding: 17px 16px;
+    padding: 19px;
 
-    background: #ffffff;
-    border: none;
-    border-radius: 8px;
+    background: var(--white);
+    border: 1px solid #eee4d9;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
 
-    box-shadow: 0 2px 7px rgba(61, 36, 25, 0.04);
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 13px rgba(61, 36, 25, 0.07);
 }
 
 .summary-card p {
-    font-size: 11px;
-    color: #927d6d;
     margin-bottom: 9px;
+    font-size: 11px;
+    color: var(--brown-light);
 }
 
 .summary-card h3 {
+    margin-bottom: 7px;
+
     font-size: 22px;
     font-weight: normal;
-    color: #ed7c32;
-    margin-bottom: 7px;
+    color: var(--orange);
 }
 
 .summary-card span {
     font-size: 10px;
-    color: #68845d;
+    color: var(--green);
 }
 
 
-/* =====================================
-   8. GRAFIK DAN MENU TERLARIS
-===================================== */
+/* =====================================================
+   10. DASHBOARD - GRID
+   ===================================================== */
 
 .dashboard-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     gap: 15px;
 
-    margin-top: 18px;
+    margin-top: 20px;
     margin-bottom: 22px;
 }
 
-.dashboard-card {
-    min-width: 0;
-    min-height: 280px;
-
-    padding: 19px;
-
-    background: #ffffff;
-    border: none;
-    border-radius: 8px;
-
-    box-shadow: 0 2px 7px rgba(61, 36, 25, 0.04);
-}
-
 .dashboard-card h2 {
-    font-size: 14px;
-    font-weight: bold;
-    color: #3d2419;
     margin-bottom: 12px;
+    font-size: 16px;
 }
 
 .dashboard-card > p {
     font-size: 11px;
-    color: #927d6d;
 }
 
 
-/* =====================================
-   9. GRAFIK PENJUALAN
-===================================== */
+/* =====================================================
+   11. GRAFIK DASHBOARD
+   ===================================================== */
 
 .chart {
     position: relative;
-    isolation: isolate;
 
     width: 100%;
     height: 205px;
@@ -303,7 +507,7 @@ body {
     justify-content: space-around;
     gap: 8px;
 
-    margin-top: 15px;
+    margin-top: 18px;
     padding: 0 5px;
 
     background: repeating-linear-gradient(
@@ -315,70 +519,50 @@ body {
     );
 }
 
-/* AREA GRAFIK */
-
-.chart::before {
-    content: "";
-    position: absolute;
-
-    left: 5px;
-    right: 5px;
-    bottom: 22px;
-
-    height: 80%;
-
-    background: #ed7c32;
-
-    clip-path: polygon(
-        0% 65%,
-        16% 55%,
-        33% 62%,
-        50% 43%,
-        66% 25%,
-        83% 5%,
-        100% 12%,
-        100% 100%,
-        0% 100%
-    );
-
-    z-index: 0;
-}
-
 .chart-item {
     position: relative;
     z-index: 1;
 
     flex: 1;
+    min-width: 0;
     height: 100%;
 
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
+    gap: 7px;
 }
 
 .chart-bar {
-    display: none;
+    width: 55%;
+    min-height: 5px;
+
+    background: var(--orange);
+    border-radius: 4px 4px 0 0;
+}
+
+.chart-bar:hover {
+    background: var(--orange-hover);
 }
 
 .chart-item span {
+    padding-bottom: 3px;
     font-size: 10px;
-    color: #694735;
-    padding-bottom: 2px;
+    color: var(--brown-medium);
 }
 
 
-/* =====================================
-   10. MENU TERLARIS
-===================================== */
+/* =====================================================
+   12. MENU TERLARIS DASHBOARD
+   ===================================================== */
 
 .popular-item {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
 
-    padding: 12px 0;
-
+    padding: 13px 0;
     border-bottom: 1px solid #eee6dd;
 }
 
@@ -387,132 +571,78 @@ body {
 }
 
 .popular-number {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     flex-shrink: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    color: #ed7c32;
+    color: var(--orange);
     font-size: 12px;
     font-weight: bold;
 }
 
 .popular-item h3 {
-    flex: 1;
-    min-width: 0;
-
     font-size: 11px;
     font-weight: normal;
-    color: #3d2419;
+    color: var(--brown-dark);
 }
 
 .popular-item p {
+    margin-top: 4px;
     font-size: 10px;
-    color: #927d6d;
-    white-space: nowrap;
+    color: var(--brown-light);
 }
 
 
-/* =====================================
-   11. STOK MENIPIS
-===================================== */
-
-.stock-section {
-    padding: 19px;
-
-    background: #ffffff;
-    border-radius: 8px;
-
-    box-shadow: 0 2px 7px rgba(61, 36, 25, 0.04);
-}
-
-.stock-section h2 {
-    font-size: 14px;
-    margin-bottom: 13px;
-}
-
-.stock-section table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.stock-section th,
-.stock-section td {
-    padding: 11px 10px;
-
-    text-align: left;
-
-    border-bottom: 1px solid #eee6dd;
-
-    font-size: 11px;
-}
-
-.stock-section th {
-    color: #927d6d;
-    font-weight: normal;
-}
-
-
-/* =====================================
-   12. TABEL DATA
-===================================== */
-
-.table-card {
-    margin-top: 20px;
-    padding: 19px;
-
-    background: #ffffff;
-    border-radius: 8px;
-
-    box-shadow: 0 2px 7px rgba(61, 36, 25, 0.04);
-}
-
-.table-heading {
-    margin-bottom: 18px;
-}
-
-.table-heading h2 {
-    font-size: 15px;
-    margin-bottom: 6px;
-}
-
-.table-heading p {
-    font-size: 11px;
-    color: #927d6d;
-}
+/* =====================================================
+   13. TABEL
+   ===================================================== */
 
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
 }
 
-.table-wrapper table {
+.table-wrapper table,
+.stock-section table,
+.report-history table {
     width: 100%;
     border-collapse: collapse;
 }
 
 .table-wrapper th,
-.table-wrapper td {
+.stock-section th {
     padding: 12px 10px;
 
+    background: var(--cream-table);
+    color: var(--brown-medium);
+
     text-align: left;
-
-    border-bottom: 1px solid #eee6dd;
-
     font-size: 11px;
+    font-weight: bold;
     white-space: nowrap;
 }
 
-.table-wrapper th {
-    color: #927d6d;
-    font-weight: normal;
+.table-wrapper td,
+.stock-section td {
+    padding: 12px 10px;
+
+    color: #493326;
+    font-size: 11px;
+
+    border-bottom: 1px solid #eee6dd;
+}
+
+.table-wrapper tbody tr:hover td,
+.stock-section tbody tr:hover td {
+    background: #fffaf4;
 }
 
 .table-wrapper td a {
-    color: #ed7c32;
+    color: var(--orange);
     text-decoration: none;
 }
 
@@ -520,61 +650,1133 @@ body {
     text-decoration: underline;
 }
 
+.stock-section {
+    padding: 20px;
+}
 
-/* =====================================
-   13. TOMBOL
-===================================== */
+.stock-section h2 {
+    margin-bottom: 13px;
 
-.btn-primary {
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+
+/* =====================================================
+   14. FORM TAMBAH DAN EDIT BAHAN
+   ===================================================== */
+
+.form-card {
+    margin: 25px 22px;
+    padding: 30px;
+}
+
+.form-card .table-heading {
+    margin-bottom: 25px;
+}
+
+.form-bahan {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 25px;
+}
+
+.form-bahan .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brown-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: #fffdf9;
+    color: var(--brown-dark);
+
+    font-size: 12px;
+    outline: none;
+}
+
+.form-group input,
+.form-group select {
+    height: 40px;
+}
+
+.form-group textarea {
+    min-height: 85px;
+    padding: 12px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--orange);
+    background: var(--white);
+}
+
+.form-group input::placeholder {
+    color: #aa9686;
+}
+
+.form-group small {
+    font-size: 10px;
+    color: var(--brown-light);
+}
+
+.form-bahan .form-action {
+    grid-column: 1 / -1;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 8px;
+    padding-top: 18px;
+
+    border-top: 1px solid #eee6dd;
+}
+
+.form-bahan .btn-primary,
+.form-bahan .btn-secondary {
+    min-width: 120px;
+    height: 40px;
+}
+
+.form-error {
+    margin-bottom: 20px;
+    padding: 12px;
+
+    background: #f8dddd;
+    color: #9b2929;
+
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   15. DATA MENU & DATA RESEP
+   ===================================================== */
+
+.content-card > .table-header {
+    margin-bottom: 20px;
+}
+
+.content-card > .table-header h2 {
+    margin-bottom: 5px;
+}
+
+.content-card table {
+    width: 100%;
+}
+
+.content-card thead th {
+    padding: 12px;
+
+    background: var(--cream-table);
+    color: var(--brown-medium);
+
+    text-align: left;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.content-card tbody td {
+    padding: 12px;
+
+    background: var(--white);
+    color: #493326;
+
+    font-size: 11px;
+    border-bottom: 1px solid #eee6dd;
+}
+
+.content-card tbody tr:hover td {
+    background: #fffaf4;
+}
+
+.content-card td a {
+    color: var(--orange);
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.content-card td a:hover {
+    text-decoration: underline;
+}
+
+.empty-data {
+    padding: 25px !important;
+    text-align: center;
+    color: var(--brown-light) !important;
+}
+
+
+/* PILIH MENU RESEP */
+
+.recipe-select {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.recipe-select label {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--brown-dark);
+}
+
+.recipe-select select {
+    width: 220px;
+    max-width: 100%;
+    height: 38px;
+    padding: 0 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: #fffdf9;
+    color: var(--brown-dark);
+    outline: none;
+}
+
+.recipe-select select:focus {
+    border-color: var(--orange);
+}
+
+.total-hpp {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 25px;
+    padding-top: 15px;
+
+    border-top: 1px solid #eee6dd;
+
+    color: var(--brown-dark);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   16. STATUS MENU
+   ===================================================== */
+
+.status-menu {
+    display: inline-block;
+    padding: 5px 10px;
+
+    border-radius: 12px;
+
+    background: #e5efdf;
+    color: #527348;
+
+    font-size: 10px;
+}
+
+.status-menu.habis {
+    background: #f8e3df;
+    color: var(--red);
+}
+
+.status-menu.nonaktif {
+    background: #eee9e4;
+    color: var(--brown-light);
+}
+
+
+/* =====================================================
+   17. EDIT MENU
+   ===================================================== */
+
+.menu-edit-container {
+    min-height: calc(100vh - 85px);
+    padding: 25px 22px;
+
+    background: var(--cream);
+}
+
+.menu-edit-card {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding: 35px;
+}
+
+.menu-edit-card h2 {
+    margin-bottom: 28px;
+
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: var(--brown-dark);
+}
+
+.menu-edit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 25px;
+}
+
+.menu-edit-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.menu-edit-group label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--brown-dark);
+}
+
+.menu-edit-group input,
+.menu-edit-group select,
+.menu-edit-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: #fffdf9;
+    color: var(--brown-dark);
+
+    font-size: 12px;
+    outline: none;
+}
+
+.menu-edit-group input,
+.menu-edit-group select {
+    height: 42px;
+}
+
+.menu-edit-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.menu-edit-group input:focus,
+.menu-edit-group select:focus,
+.menu-edit-group textarea:focus {
+    border-color: var(--orange);
+}
+
+.menu-edit-info {
+    margin-top: 25px;
+    padding: 16px;
+
+    background: #fff2e7;
+    border-radius: 5px;
+
+    color: var(--brown-medium);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.menu-edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.menu-btn-cancel,
+.menu-btn-save {
+    min-width: 120px;
+    padding: 12px 18px;
+
+    border-radius: 5px;
+
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.menu-btn-cancel {
+    background: var(--white);
+    color: var(--brown-medium);
+    border: 1px solid var(--border);
+}
+
+.menu-btn-save {
+    background: var(--orange);
+    color: var(--white);
+    border: none;
+}
+
+.menu-btn-save:hover {
+    background: var(--orange-hover);
+}
+
+.menu-edit-error {
+    padding: 13px;
+    margin-bottom: 20px;
+
+    background: #f8e4df;
+    color: #963d2c;
+
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   18. STOK MASUK
+   ===================================================== */
+
+.stock-page .page-header {
+    margin-bottom: 0;
+}
+
+.stock-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    margin: 22px;
+    padding: 22px;
+
+    background: #fff3e7;
+    border-radius: 9px;
+
+    color: var(--brown-dark);
+}
+
+.stock-info-text span {
+    display: block;
+    font-size: 11px;
+    color: var(--orange);
+    font-weight: bold;
+}
+
+.stock-info-text h3 {
+    margin: 10px 0;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.stock-info-text p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--brown-light);
+}
+
+.stock-info-status {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    padding: 7px 11px;
+
+    background: #f8e5d3;
+    color: #805337;
+
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+.stock-dot {
     display: inline-block;
 
-    padding: 9px 16px;
+    width: 7px;
+    height: 7px;
 
-    background: #ed7c32;
-    color: #ffffff;
+    margin-right: 6px;
+
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.stock-form-card {
+    margin: 0 22px 20px;
+    padding: 25px;
+}
+
+.stock-section-title {
+    margin-bottom: 25px;
+}
+
+.stock-section-title h2 {
+    margin-bottom: 7px;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: var(--brown-dark);
+}
+
+.stock-section-title p {
+    font-size: 11px;
+    color: var(--brown-light);
+}
+
+.stock-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 15px;
+}
+
+.stock-form-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.stock-form-card .form-group label {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stock-form-card .form-group input,
+.stock-form-card .form-group select {
+    width: 100%;
+    height: 39px;
+    padding: 0 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: #fffdf9;
+    color: var(--brown-dark);
+
+    font-size: 11px;
+    outline: none;
+}
+
+.stock-form-card .form-group input:focus,
+.stock-form-card .form-group select:focus {
+    border-color: var(--orange);
+}
+
+.stock-form-card .form-group input:disabled {
+    background: #f3eee7;
+    color: var(--brown-light);
+}
+
+.stock-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 25px;
+    padding-top: 18px;
+
+    border-top: 1px solid #eee6dd;
+}
+
+.stock-form-actions .btn-primary,
+.stock-form-actions .btn-secondary {
+    min-width: 120px;
+}
+
+.stock-empty {
+    padding: 35px 15px;
+
+    text-align: center;
+
+    background: var(--cream-light);
+    border-radius: 7px;
+}
+
+.stock-empty h3 {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.stock-empty p {
+    font-size: 11px;
+    color: var(--brown-light);
+}
+
+
+/* =====================================================
+   19. LAPORAN MANAJER
+   ===================================================== */
+
+.report-filter {
+    margin: 20px 22px 16px;
+    padding: 16px 18px;
+
+    display: flex;
+    align-items: center;
+
+    background: var(--white);
+    border-radius: 7px;
+    box-shadow: var(--shadow);
+}
+
+.report-filter > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.report-filter label {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--brown-medium);
+}
+
+.report-filter select {
+    width: 190px;
+    height: 37px;
+    padding: 0 10px;
+
+    background: #fffdf9;
+    color: var(--brown-dark);
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    font-size: 11px;
+    outline: none;
+}
+
+.report-filter select:focus {
+    border-color: var(--orange);
+}
+
+
+/* RINGKASAN LAPORAN */
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+
+    margin: 0 22px 20px;
+}
+
+.report-card {
+    min-width: 0;
+    padding: 18px 16px;
+
+    background: var(--white);
+    border: 1px solid #eee4d9;
+    border-radius: 7px;
+
+    box-shadow: var(--shadow);
+}
+
+.report-card:hover {
+    transform: translateY(-2px);
+}
+
+.report-card span {
+    display: block;
+    font-size: 11px;
+    color: var(--brown-light);
+}
+
+.report-card h2 {
+    margin: 10px 0 6px;
+
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #6b422d;
+}
+
+.report-card p {
+    font-size: 10px;
+    color: #a18c79;
+}
+
+
+/* GRID LAPORAN */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 16px;
+
+    margin: 0 22px 20px;
+}
+
+.report-grid > .content-card {
+    min-width: 0;
+    min-height: 280px;
+
+    margin: 0;
+    padding: 20px;
+
+    background: var(--white);
+    border: 1px solid #eee4d9;
+    border-radius: 8px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* JUDUL KARTU LAPORAN */
+
+.report-title {
+    margin-bottom: 18px;
+}
+
+.report-title h2 {
+    margin-bottom: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--brown-dark);
+}
+
+.report-title span {
+    font-size: 11px;
+    color: var(--brown-light);
+}
+
+
+/* GRAFIK LAPORAN */
+
+.report-chart .chart-placeholder {
+    width: 100%;
+    height: 190px;
+
+    padding: 10px 5px 0;
+    margin-top: 5px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 45px,
+        #eee8e1 46px,
+        transparent 47px
+    );
+}
+
+.report-chart .chart-bars {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 12px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.report-chart .chart-item {
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.report-chart .chart-bar {
+    width: 55%;
+    min-height: 5px;
+
+    background: var(--orange);
+    border-radius: 4px 4px 0 0;
+}
+
+.report-chart .chart-bar:hover {
+    background: var(--orange-hover);
+}
+
+.report-chart .chart-item span {
+    padding-bottom: 5px;
+    font-size: 10px;
+    color: #80634e;
+}
+
+
+/* MENU TERLARIS */
+
+.report-best .report-empty {
+    min-height: 190px;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--cream-light);
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+
+    font-size: 11px;
+    color: var(--brown-light);
+    text-align: center;
+}
+
+
+/* RIWAYAT PENJUALAN */
+
+.report-history {
+    margin: 0 22px 20px;
+    padding: 20px;
+
+    background: var(--white);
+    border: 1px solid #eee4d9;
+    border-radius: 8px;
+
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+}
+
+.report-history .report-title {
+    margin-bottom: 15px;
+}
+
+.report-history table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+}
+
+.report-history table thead th {
+    padding: 11px 12px;
+
+    background: var(--cream-table);
+    color: var(--brown-medium);
+
+    text-align: left;
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.report-history table thead th:first-child {
+    border-radius: 5px 0 0 5px;
+}
+
+.report-history table thead th:last-child {
+    border-radius: 0 5px 5px 0;
+}
+
+.report-history table tbody td {
+    padding: 12px;
+
+    background: var(--white);
+    color: #594638;
+
+    font-size: 10px;
+    border-bottom: 1px solid #f0e7dd;
+}
+
+.report-history table tbody tr:hover td {
+    background: #fffaf4;
+}
+
+
+/* TOTAL LAPORAN */
+
+.report-total {
+    margin-top: 10px;
+    padding: 16px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--brown-dark);
+    color: var(--white);
+
+    border-radius: 5px;
+}
+
+.report-total span {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.report-total strong {
+    font-size: 13px;
+    color: var(--white);
+}
+
+
+/* =====================================================
+   20. HALAMAN LOGIN
+   ===================================================== */
+
+.login-page {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--cream);
+}
+
+.login-brand {
+    width: 50%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    background: var(--brown-dark);
+    color: var(--white);
+}
+
+.brand-content {
+    max-width: 420px;
+}
+
+.brand-logo {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 25px;
+
+    border: 2px solid #f6a56f;
+    border-radius: 50%;
+}
+
+.brand-content h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    line-height: 1.2;
+    color: #fffaf2;
+}
+
+.brand-content p {
+    max-width: 330px;
+    margin-top: 18px;
+
+    font-size: 13px;
+    line-height: 1.8;
+    color: #d9c4b0;
+}
+
+.login-form-area {
+    width: 50%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 370px;
+}
+
+.login-form h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: var(--brown-dark);
+}
+
+.form-description {
+    margin: 9px 0 25px;
+    font-size: 12px;
+    color: var(--brown-light);
+}
+
+.login-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form form > label {
+    margin: 15px 0 8px;
+
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--brown-dark);
+}
+
+.login-form form > input {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: var(--white);
+    color: var(--brown-dark);
+    outline: none;
+}
+
+.login-form form > input:focus {
+    border-color: var(--orange);
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.role-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    background: var(--white);
+    cursor: pointer;
+}
+
+.role-option input {
+    accent-color: var(--orange);
+}
+
+.role-option span {
+    font-size: 12px;
+    color: var(--brown-dark);
+}
+
+.login-form form > button {
+    height: 43px;
+    margin-top: 25px;
 
     border: none;
     border-radius: 5px;
 
-    font-size: 11px;
+    background: var(--orange);
+    color: var(--white);
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.login-form form > button:hover {
+    background: var(--orange-hover);
+}
+
+.error-message {
+    margin-bottom: 15px;
+    padding: 12px;
+
+    background: #f8dddd;
+    color: #9b2929;
+
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.login-footer {
+    margin-top: 35px;
+    text-align: center;
+
+    font-size: 10px;
+    color: var(--brown-light);
+}
+
+
+/* =====================================================
+   21. HALAMAN BERANDA KASIR
+   ===================================================== */
+
+.dashboard {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.dashboard h1 {
+    margin-bottom: 18px;
+
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.dashboard p {
+    margin-bottom: 12px;
+    color: var(--brown-medium);
+}
+
+.dashboard a {
+    display: inline-block;
+    margin-top: 15px;
+
+    color: var(--orange);
     text-decoration: none;
-
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn-primary:hover {
-    background: #d96825;
 }
 
 
-/* =====================================
-   14. RESPONSIVE TABLET
-===================================== */
+/* =====================================================
+   22. RESPONSIVE TABLET
+   ===================================================== */
 
 @media (max-width: 1000px) {
 
     .sidebar {
-        width: 180px;
-        min-width: 180px;
+        width: 190px;
+        min-width: 190px;
     }
 
     .dashboard-grid {
         grid-template-columns: 1fr;
     }
 
-    .dashboard-card {
-        min-height: 250px;
+    .report-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stock-form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 
-/* =====================================
-   15. RESPONSIVE MOBILE
-===================================== */
+/* =====================================================
+   23. RESPONSIVE
+   ===================================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 750px) {
 
     .dashboard-page {
         flex-direction: column;
@@ -584,31 +1786,106 @@ body {
         width: 100%;
         min-width: 100%;
         min-height: auto;
+        padding: 18px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 18px;
     }
 
     .sidebar-menu {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .sidebar-bottom {
         margin-top: 20px;
     }
 
-    .dashboard-header {
-        padding: 13px 15px;
-    }
-
-    .dashboard-header h1 {
-        font-size: 20px;
-    }
-
     .summary-section,
     .dashboard-grid,
     .stock-section,
     .table-card {
-        margin-left: 12px;
-        margin-right: 12px;
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .content-card {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .form-card {
+        margin: 20px 15px;
+        padding: 25px;
+    }
+
+    .menu-edit-container {
+        padding: 20px 15px;
+    }
+
+    .stock-info {
+        margin: 18px 15px;
+    }
+
+    .stock-form-card {
+        margin: 0 15px 18px;
+    }
+
+    .report-filter {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .report-summary,
+    .report-grid {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .report-history {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .login-brand {
+        width: 40%;
+    }
+
+    .login-form-area {
+        width: 60%;
+    }
+}
+
+
+/* =====================================================
+   24. RESPONSIVE MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .page-header,
+    .dashboard-header,
+    .report-page-header {
+        min-height: 65px;
+        padding: 13px 15px;
+    }
+
+    .page-header h1,
+    .dashboard-header h1,
+    .report-page-header h1 {
+        font-size: 19px;
+    }
+
+    .page-header p,
+    .dashboard-header p {
+        font-size: 10px;
+    }
+
+    .page-header .btn-primary,
+    .dashboard-header .btn-primary {
+        padding: 0 10px;
+        font-size: 10px;
     }
 
     .summary-grid {
@@ -623,248 +1900,11 @@ body {
         padding: 16px;
     }
 
-}
-
-
-/* =====================================
-   FORM TAMBAH BAHAN
-===================================== */
-
-/* KARTU FORM */
-
-.form-card {
-    margin: 30px 22px;
-    padding: 35px 36px;
-
-    background: #ffffff;
-    border: none;
-    border-radius: 9px;
-
-    box-shadow: 0 2px 8px rgba(61, 36, 25, 0.04);
-}
-
-/* JUDUL FORM */
-
-.form-card .table-heading {
-    margin-bottom: 35px;
-}
-
-.form-card .table-heading h2 {
-    font-family: Arial, sans-serif;
-    font-size: 17px;
-    color: #3d2419;
-    margin-bottom: 8px;
-}
-
-.form-card .table-heading p {
-    font-size: 12px;
-    color: #927d6d;
-}
-
-/* FORM GRID */
-
-.form-bahan {
-    display: grid;
-
-    grid-template-columns: 1.5fr 0.7fr 0.7fr;
-
-    grid-template-areas:
-        "nama stok satuan"
-        "harga minimum minimum"
-        "aksi aksi aksi";
-
-    gap: 24px 28px;
-
-    width: 100%;
-    padding: 0;
-}
-
-/* SETIAP INPUT */
-
-.form-bahan .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-
-    min-width: 0;
-    margin: 0;
-}
-
-/* POSISI INPUT */
-
-.form-bahan .form-group:nth-child(1) {
-    grid-area: nama;
-}
-
-.form-bahan .form-group:nth-child(2) {
-    grid-area: satuan;
-}
-
-.form-bahan .form-group:nth-child(3) {
-    grid-area: stok;
-}
-
-.form-bahan .form-group:nth-child(4) {
-    grid-area: minimum;
-}
-
-.form-bahan .form-group:nth-child(5) {
-    grid-area: harga;
-}
-
-/* LABEL */
-
-.form-bahan .form-group label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #3d2419;
-}
-
-/* INPUT DAN SELECT */
-
-.form-bahan .form-group input,
-.form-bahan .form-group select {
-    display: block;
-
-    width: 100%;
-    height: 43px;
-
-    padding: 0 13px;
-
-    border: 1px solid #e3d4c4;
-    border-radius: 5px;
-
-    background: #fffdf9;
-    color: #493326;
-
-    font-family: Arial, sans-serif;
-    font-size: 12px;
-
-    outline: none;
-    transition: border-color 0.2s;
-}
-
-/* FOCUS */
-
-.form-bahan .form-group input:focus,
-.form-bahan .form-group select:focus {
-    border-color: #ed7c32;
-    background: #ffffff;
-}
-
-/* PLACEHOLDER */
-
-.form-bahan .form-group input::placeholder {
-    color: #aa9686;
-}
-
-/* TOMBOL */
-
-.form-bahan .form-action {
-    grid-area: aksi;
-
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-
-    gap: 12px;
-
-    margin-top: 12px;
-    padding-top: 5px;
-}
-
-/* TOMBOL BATAL */
-
-.form-bahan .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 110px;
-    height: 42px;
-
-    padding: 0 18px;
-
-    background: #ffffff;
-    color: #694735;
-
-    border: 1px solid #e3d4c4;
-    border-radius: 5px;
-
-    font-size: 12px;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.form-bahan .btn-secondary:hover {
-    background: #f8f1e9;
-}
-
-/* TOMBOL SIMPAN */
-
-.form-bahan .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 125px;
-    height: 42px;
-
-    padding: 0 18px;
-
-    background: #ed7c32;
-    color: #ffffff;
-
-    border: none;
-    border-radius: 5px;
-
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.form-bahan .btn-primary:hover {
-    background: #d96825;
-}
-
-/* PESAN ERROR */
-
-.form-card .form-error {
-    margin: 0 0 20px;
-    padding: 12px;
-
-    background: #f8dddd;
-    color: #9b2929;
-
-    border-radius: 5px;
-    font-size: 12px;
-}
-
-/* =====================================
-   RESPONSIVE
-===================================== */
-
-@media (max-width: 850px) {
-
-    .form-card {
-        margin: 20px 15px;
-        padding: 25px;
+    .table-heading,
+    .table-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
-
-    .form-bahan {
-        grid-template-columns: 1fr 1fr;
-
-        grid-template-areas:
-            "nama nama"
-            "stok satuan"
-            "harga minimum"
-            "aksi aksi";
-
-        gap: 20px;
-    }
-
-}
-
-@media (max-width: 500px) {
 
     .form-card {
         margin: 15px 10px;
@@ -873,15 +1913,6 @@ body {
 
     .form-bahan {
         grid-template-columns: 1fr;
-
-        grid-template-areas:
-            "nama"
-            "satuan"
-            "stok"
-            "minimum"
-            "harga"
-            "aksi";
-
         gap: 17px;
     }
 
@@ -895,546 +1926,8 @@ body {
         width: 100%;
     }
 
-}
-
-
-/* =====================================
-   DATA MENU - KEDAI KOPI SENJA
-===================================== */
-
-/* RESET */
-
-.main-content,
-.dashboard-content {
-    flex: 1;
-    min-width: 0;
-    min-height: 100vh;
-    padding: 0 0 35px;
-    background: #f4e9d8;
-    color: #3d2419;
-}
-
-
-/* =====================================
-   HEADER
-===================================== */
-
-.main-content .page-header,
-.dashboard-content .page-header,
-.main-content .dashboard-header,
-.dashboard-content .dashboard-header {
-    width: 100%;
-    min-height: 55px;
-
-    padding: 12px 22px;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background: #ffffff;
-    margin-bottom: 0;
-}
-
-.page-header h1,
-.dashboard-content .dashboard-header h1 {
-    font-family: Georgia, serif;
-    font-size: 23px;
-    color: #3d2419;
-    margin: 0;
-}
-
-.page-header p,
-.dashboard-content .dashboard-header p {
-    font-size: 11px;
-    color: #927d6d;
-    margin-top: 5px;
-}
-
-
-/* =====================================
-   BADGE MANAJER
-===================================== */
-
-.role-badge {
-    padding: 6px 15px;
-    min-width: 95px;
-
-    text-align: center;
-
-    background: #ed7c32;
-    color: #ffffff;
-
-    border-radius: 20px;
-    font-size: 11px;
-}
-
-
-/* =====================================
-   AREA PENCARIAN DAN FILTER
-===================================== */
-
-.main-content .filter-section,
-.dashboard-content .filter-section,
-.main-content .search-filter,
-.dashboard-content .search-filter {
-    margin: 25px 22px 20px;
-
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 15px;
-}
-
-.filter-left,
-.search-filter-left {
-    display: flex;
-    align-items: flex-end;
-    gap: 15px;
-}
-
-.filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.filter-group label {
-    font-size: 12px;
-    font-weight: 600;
-    color: #3d2419;
-}
-
-.filter-group input,
-.filter-group select,
-.search-input,
-.search-box input {
-    width: 168px;
-    height: 38px;
-
-    padding: 0 12px;
-
-    background: #ffffff;
-    color: #493326;
-
-    border: 1px solid #e7d9ca;
-    border-radius: 5px;
-
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-
-    outline: none;
-}
-
-.filter-group input:focus,
-.filter-group select:focus,
-.search-input:focus,
-.search-box input:focus {
-    border-color: #ed7c32;
-}
-
-
-/* =====================================
-   TOMBOL TAMBAH MENU
-===================================== */
-
-.main-content .btn-primary,
-.dashboard-content .btn-primary {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-
-    min-height: 36px;
-    padding: 0 15px;
-
-    background: #ed7c32;
-    color: #ffffff;
-
-    border: none;
-    border-radius: 5px;
-
-    font-size: 11px;
-    font-weight: bold;
-    text-decoration: none;
-
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.main-content .btn-primary:hover,
-.dashboard-content .btn-primary:hover {
-    background: #d96825;
-}
-
-
-/* =====================================
-   KARTU TABEL
-===================================== */
-
-.content-card {
-    margin: 0 22px;
-    padding: 0;
-
-    background: transparent;
-    border: none;
-    border-radius: 0;
-
-    box-shadow: none;
-}
-
-.table-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    margin-bottom: 15px;
-}
-
-.table-header h2 {
-    font-size: 15px;
-    color: #3d2419;
-}
-
-.table-header span {
-    font-size: 11px;
-    color: #927d6d;
-}
-
-
-/* =====================================
-   TABEL DATA MENU
-===================================== */
-
-.content-card table {
-    width: 100%;
-
-    border-collapse: separate;
-    border-spacing: 0 6px;
-}
-
-/* HEADER TABEL */
-
-.content-card thead th {
-    padding: 9px 12px;
-
-    background: #fff4e8;
-    color: #694735;
-
-    text-align: left;
-
-    font-size: 11px;
-    font-weight: bold;
-
-    border: none;
-}
-
-.content-card thead th:first-child {
-    border-radius: 5px 0 0 5px;
-}
-
-.content-card thead th:last-child {
-    border-radius: 0 5px 5px 0;
-}
-
-/* ISI TABEL */
-
-.content-card tbody td {
-    padding: 11px 12px;
-
-    background: #ffffff;
-    color: #493326;
-
-    font-size: 10px;
-
-    border: none;
-    border-bottom: none;
-}
-
-/* JARAK ANTARBARIS */
-
-.content-card tbody tr td:first-child {
-    padding-left: 22px;
-}
-
-.content-card tbody tr td:last-child {
-    white-space: nowrap;
-}
-
-/* HOVER */
-
-.content-card tbody tr:hover td {
-    background: #fffaf4;
-}
-
-
-/* =====================================
-   STATUS MENU
-===================================== */
-
-.status-menu {
-    display: inline-block;
-
-    padding: 3px 8px;
-
-    border-radius: 10px;
-
-    background: #e5efdf;
-    color: #527348;
-
-    font-size: 10px;
-    font-weight: normal;
-}
-
-
-/* =====================================
-   STATUS TAMBAHAN
-===================================== */
-
-.status-menu.habis {
-    background: #f8e3df;
-    color: #b74738;
-}
-
-.status-menu.nonaktif {
-    background: #eee9e4;
-    color: #927d6d;
-}
-
-
-/* =====================================
-   AKSI TABEL
-===================================== */
-
-.content-card td a {
-    display: inline-block;
-
-    margin-right: 5px;
-
-    color: #694735;
-    text-decoration: none;
-
-    font-size: 10px;
-    font-weight: normal;
-}
-
-.content-card td a:hover {
-    color: #ed7c32;
-    text-decoration: underline;
-}
-
-
-/* =====================================
-   RESPONSIVE TABLET
-===================================== */
-
-@media (max-width: 900px) {
-
-    .main-content .filter-section,
-    .dashboard-content .filter-section,
-    .main-content .search-filter,
-    .dashboard-content .search-filter {
-        flex-wrap: wrap;
-    }
-
-    .content-card {
-        overflow-x: auto;
-    }
-
-    .content-card table {
-        min-width: 650px;
-    }
-
-}
-
-
-/* =====================================
-   RESPONSIVE MOBILE
-===================================== */
-
-@media (max-width: 600px) {
-
-    .page-header,
-    .dashboard-content .dashboard-header {
-        padding: 12px 15px;
-    }
-
-    .page-header h1,
-    .dashboard-content .dashboard-header h1 {
-        font-size: 19px;
-    }
-
-    .main-content .filter-section,
-    .dashboard-content .filter-section,
-    .main-content .search-filter,
-    .dashboard-content .search-filter {
-        margin: 18px 12px;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .filter-left,
-    .search-filter-left {
-        flex-wrap: wrap;
-        width: 100%;
-    }
-
-    .filter-group input,
-    .filter-group select,
-    .search-input,
-    .search-box input {
-        width: 100%;
-    }
-
-    .content-card {
-        margin: 0 12px;
-        overflow-x: auto;
-    }
-
-}
-
-
-/* =====================================
-   EDIT MENU
-===================================== */
-
-.menu-edit-container {
-    padding: 30px 22px;
-    background: #f4e9d8;
-    min-height: calc(100vh - 85px);
-}
-
-.menu-edit-card {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 38px;
-    background: #ffffff;
-    border-radius: 9px;
-}
-
-.menu-edit-card h2 {
-    font-size: 18px;
-    color: #3d2419;
-    margin-bottom: 30px;
-}
-
-/* GRID FORM */
-
-.menu-edit-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px 28px;
-}
-
-.menu-edit-group {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    gap: 9px;
-}
-
-.menu-edit-group label {
-    font-size: 13px;
-    font-weight: bold;
-    color: #3d2419;
-}
-
-.menu-edit-group input,
-.menu-edit-group select,
-.menu-edit-group textarea {
-    width: 100%;
-    min-width: 0;
-    padding: 12px 13px;
-    border: 1px solid #e5d5c4;
-    border-radius: 5px;
-    background: #fffdf9;
-    color: #493326;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    outline: none;
-}
-
-.menu-edit-group input,
-.menu-edit-group select {
-    height: 43px;
-}
-
-.menu-edit-group textarea {
-    resize: vertical;
-    min-height: 85px;
-}
-
-.menu-edit-group input:focus,
-.menu-edit-group select:focus,
-.menu-edit-group textarea:focus {
-    border-color: #ed7c32;
-}
-
-/* INFORMASI */
-
-.menu-edit-info {
-    margin-top: 28px;
-    padding: 16px;
-    background: #fff2e7;
-    border-radius: 5px;
-    color: #694735;
-    font-size: 13px;
-}
-
-/* TOMBOL */
-
-.menu-edit-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 12px;
-    margin-top: 30px;
-}
-
-.menu-btn-cancel,
-.menu-btn-save {
-    min-width: 115px;
-    padding: 12px 18px;
-    border-radius: 5px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.menu-btn-cancel {
-    background: #ffffff;
-    color: #694735;
-    border: 1px solid #e5d5c4;
-}
-
-.menu-btn-save {
-    background: #ed7c32;
-    color: #ffffff;
-    border: none;
-}
-
-.menu-btn-save:hover {
-    background: #d96825;
-}
-
-/* ERROR */
-
-.menu-edit-error {
-    padding: 13px;
-    margin-bottom: 22px;
-    background: #f8e4df;
-    color: #963d2c;
-    border-radius: 5px;
-    font-size: 13px;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 650px) {
     .menu-edit-container {
-        padding: 18px 12px;
+        padding: 15px 10px;
     }
 
     .menu-edit-card {
@@ -1454,234 +1947,140 @@ body {
     .menu-btn-save {
         width: 100%;
     }
-}
 
-
-
-/* =====================================
-   DATA RESEP
-===================================== */
-
-/* KONTEN UTAMA */
-.main-content {
-    flex: 1;
-    min-width: 0;
-    min-height: 100vh;
-    padding: 30px;
-    background: #f4e9d8;
-    color: #3d2419;
-}
-
-/* HEADER HALAMAN */
-.page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.page-header h1 {
-    font-family: Georgia, serif;
-    font-size: 25px;
-    color: #3d2419;
-}
-
-.page-header p {
-    margin-top: 5px;
-    font-size: 12px;
-    color: #927d6d;
-}
-
-/* CARD UTAMA */
-.content-card {
-    width: 100%;
-    padding: 25px;
-    background: #ffffff;
-    border: none;
-    border-radius: 9px;
-    margin-bottom: 25px;
-    box-shadow: 0 2px 8px rgba(61, 36, 25, 0.04);
-}
-
-/* HEADER TABEL */
-.table-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.table-header h2 {
-    font-size: 17px;
-    color: #3d2419;
-    margin-bottom: 6px;
-}
-
-.table-header span {
-    font-size: 12px;
-    color: #9a8472;
-}
-
-/* FORM PILIH MENU */
-.content-card select {
-    min-width: 250px;
-    padding: 10px 12px;
-    border: 1px solid #ddcbb5;
-    border-radius: 6px;
-    background: #fffdf9;
-    color: #5b3928;
-    font-size: 12px;
-    outline: none;
-}
-
-.content-card select:focus {
-    border-color: #ed7c32;
-}
-
-/* TOMBOL TAMBAH */
-.btn-primary {
-    display: inline-block;
-    padding: 10px 16px;
-    background: #ed7c32;
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn-primary:hover {
-    background: #d96825;
-}
-
-/* PEMBUNGKUS TABEL */
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
-
-/* TABEL */
-.content-card table {
-    width: 100%;
-    border-collapse: collapse;
-    border-spacing: 0;
-}
-
-.content-card th {
-    padding: 13px 12px;
-    background: #fff3e7;
-    color: #80634e;
-    text-align: left;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.content-card th:first-child {
-    border-radius: 5px 0 0 5px;
-}
-
-.content-card th:last-child {
-    border-radius: 0 5px 5px 0;
-}
-
-.content-card td {
-    padding: 15px 12px;
-    border-bottom: 1px solid #f0e7dd;
-    color: #594638;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-.content-card tbody tr:hover {
-    background: #fffaf4;
-}
-
-/* LINK EDIT */
-.content-card td a {
-    display: inline-block;
-    color: #ed7c32;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 500;
-}
-
-.content-card td a:hover {
-    text-decoration: underline;
-}
-
-/* TOTAL HPP */
-.total-hpp {
-    display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 45px;
-    padding-top: 10px;
-    color: #3d2419;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .main-content {
+    .stock-info {
+        margin: 15px 10px;
         padding: 18px;
     }
 
-    .table-header {
-        align-items: flex-start;
-        flex-direction: column;
+    .stock-form-card {
+        margin: 0 10px 15px;
+        padding: 20px 16px;
     }
 
-    .content-card {
-        padding: 18px;
+    .stock-form-grid {
+        grid-template-columns: 1fr;
     }
 
-    .content-card select {
+    .stock-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .stock-form-actions .btn-primary,
+    .stock-form-actions .btn-secondary {
         width: 100%;
     }
 
-    .table-wrapper table {
-        min-width: 650px;
+    .report-filter {
+        margin: 15px 10px;
     }
 
-    .total-hpp {
-        justify-content: flex-start;
+    .report-filter select {
+        width: 100%;
+    }
+
+    .report-summary {
+        grid-template-columns: 1fr;
+        margin: 0 10px 15px;
+    }
+
+    .report-grid {
+        grid-template-columns: 1fr;
+        margin: 0 10px 15px;
+    }
+
+    .report-history {
+        margin: 0 10px 15px;
+        padding: 15px;
+    }
+
+    .report-history table {
+        min-width: 550px;
+    }
+
+    .report-history .report-title {
+        min-width: 250px;
+    }
+
+    .content-card {
+        padding: 16px;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .login-page {
+        flex-direction: column;
+    }
+
+    .login-brand {
+        width: 100%;
+        min-height: 230px;
+        padding: 30px;
+    }
+
+    .brand-content h1 {
+        font-size: 28px;
+    }
+
+    .brand-content p {
+        font-size: 11px;
+    }
+
+    .login-form-area {
+        width: 100%;
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .dashboard {
+        margin: 20px 12px;
+        padding: 20px;
     }
 }
 
-/* PERBAIKAN HEADER DATA MENU DAN DATA RESEP */
 
-.main-content {
-    padding: 0 0 35px !important;
-}
+/* =====================================================
+   25. PRINT LAPORAN
+   ===================================================== */
 
-.main-content > .page-header {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
+@media print {
 
-    width: 100%;
-    min-height: 75px;
+    body {
+        background: var(--white) !important;
+    }
 
-    padding: 12px 25px !important;
-    margin: 0 0 20px !important;
+    .sidebar,
+    .page-header button,
+    .report-filter,
+    .stock-form-actions,
+    .menu-edit-actions {
+        display: none !important;
+    }
 
-    background: #ffffff;
-}
+    .dashboard-page,
+    .main-content,
+    .dashboard-content {
+        display: block;
+        width: 100%;
+        min-height: auto;
+        padding: 0 !important;
 
-.main-content > .page-header h1 {
-    margin: 0 !important;
-    padding: 0;
-    line-height: 1.2;
-}
+        background: var(--white) !important;
+    }
 
-.main-content > .page-header p {
-    margin: 5px 0 0 !important;
+    .report-summary,
+    .report-grid,
+    .report-history {
+        break-inside: avoid;
+    }
+
+    .report-history {
+        margin: 0 !important;
+    }
+
+    .report-total {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
 }

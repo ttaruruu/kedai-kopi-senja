@@ -29,7 +29,6 @@ include 'includes/sidebar.php';
 
         <header class="dashboard-header">
             <div>
-                <p>Dashboard</p>
                 <h1>Selamat Datang, <?= htmlspecialchars($_SESSION['nama']); ?>!</h1>
             </div>
 

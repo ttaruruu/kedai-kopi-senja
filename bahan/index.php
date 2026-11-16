@@ -35,10 +35,11 @@ $query = mysqli_query($conn, "SELECT * FROM bahan ORDER BY id DESC");
 
         <section class="table-card">
 
-            <div class="table-heading">
-                <h2>Daftar Bahan</h2>
-                <p>Data seluruh bahan baku yang tersedia.</p>
-            </div>
+            <div class="content-card">
+    <div class="card-header">
+        <h2>Daftar Bahan</h2>
+        <p>Data seluruh bahan baku yang tersedia.</p>
+    </div>
 
             <div class="table-wrapper">
                 <table>
