@@ -24,18 +24,44 @@ if (!$menu) {
 
 $error = "";
 
+// AMBIL KATEGORI
+$query_kategori = mysqli_query($conn, "
+    SELECT * FROM master_kategori_menu
+    ORDER BY nama_kategori ASC
+");
+
+$kategori_list = [];
+
+while ($row = mysqli_fetch_assoc($query_kategori)) {
+    $kategori_list[] = $row;
+}
+
 if (isset($_POST['simpan'])) {
 
     $nama_menu = trim($_POST['nama_menu']);
     $deskripsi = trim($_POST['deskripsi']);
     $harga = $_POST['harga'];
     $status = $_POST['status'];
+    $kode_kategori = $_POST['kode_kategori'] ?? '';
+
+    // CEK KATEGORI
+    $cek_kategori = mysqli_prepare(
+        $conn,
+        "SELECT nama_kategori FROM master_kategori_menu WHERE kode_kategori = ?"
+    );
+
+    mysqli_stmt_bind_param($cek_kategori, "s", $kode_kategori);
+    mysqli_stmt_execute($cek_kategori);
+
+    $hasil_kategori = mysqli_stmt_get_result($cek_kategori);
+    $kategori = mysqli_fetch_assoc($hasil_kategori);
 
     if (
         $nama_menu == "" ||
         !is_numeric($harga) ||
         $harga <= 0 ||
-        !in_array($status, ['Aktif', 'Nonaktif'])
+        !in_array($status, ['Aktif', 'Nonaktif']) ||
+        !$kategori
     ) {
         $error = "Periksa kembali data menu yang dimasukkan.";
     } else {
@@ -44,6 +70,8 @@ if (isset($_POST['simpan'])) {
             $conn,
             "UPDATE menu
              SET nama_menu = ?,
+                 kategori = ?,
+                 kode_kategori = ?,
                  deskripsi = ?,
                  harga = ?,
                  status = ?
@@ -52,8 +80,10 @@ if (isset($_POST['simpan'])) {
 
         mysqli_stmt_bind_param(
             $update,
-            "ssdsi",
+            "ssssdsi",
             $nama_menu,
+            $kategori['nama_kategori'],
+            $kode_kategori,
             $deskripsi,
             $harga,
             $status,
@@ -73,6 +103,7 @@ $nama_value = $_POST['nama_menu'] ?? $menu['nama_menu'];
 $deskripsi_value = $_POST['deskripsi'] ?? $menu['deskripsi'];
 $harga_value = $_POST['harga'] ?? $menu['harga'];
 $status_value = $_POST['status'] ?? $menu['status'];
+$kategori_value = $_POST['kode_kategori'] ?? $menu['kode_kategori'];
 
 $page_title = "Edit Menu - Kedai Kopi Senja";
 $active_page = "menu";
@@ -86,7 +117,6 @@ include '../includes/head.php';
 
     <main class="dashboard-content">
 
-        <!-- HEADER -->
         <header class="dashboard-header">
             <div>
                 <h1>Edit Menu</h1>
@@ -95,7 +125,6 @@ include '../includes/head.php';
             <span class="role-badge">Manajer</span>
         </header>
 
-        <!-- AREA FORM -->
         <section class="menu-edit-container">
 
             <div class="menu-edit-card">
@@ -112,7 +141,6 @@ include '../includes/head.php';
 
                     <div class="menu-edit-grid">
 
-                        <!-- NAMA MENU -->
                         <div class="menu-edit-group">
                             <label>Nama Menu</label>
 
@@ -125,7 +153,24 @@ include '../includes/head.php';
                             >
                         </div>
 
-                        <!-- HARGA -->
+                        <div class="menu-edit-group">
+                            <label>Kategori Menu</label>
+
+                            <select name="kode_kategori" required>
+                                <option value="">Pilih Kategori</option>
+
+                                <?php foreach ($kategori_list as $item): ?>
+                                    <option
+                                        value="<?= htmlspecialchars($item['kode_kategori']); ?>"
+                                        <?= $kategori_value == $item['kode_kategori'] ? 'selected' : ''; ?>
+                                    >
+                                        <?= htmlspecialchars($item['nama_kategori']); ?>
+                                    </option>
+                                <?php endforeach; ?>
+
+                            </select>
+                        </div>
+
                         <div class="menu-edit-group">
                             <label>Harga Jual (Rp)</label>
 
@@ -140,7 +185,6 @@ include '../includes/head.php';
                             >
                         </div>
 
-                        <!-- STATUS -->
                         <div class="menu-edit-group">
                             <label>Status</label>
 
@@ -157,7 +201,6 @@ include '../includes/head.php';
                             </select>
                         </div>
 
-                        <!-- DESKRIPSI -->
                         <div class="menu-edit-group">
                             <label>Deskripsi Menu</label>
 
@@ -170,12 +213,10 @@ include '../includes/head.php';
 
                     </div>
 
-                    <!-- INFORMASI -->
                     <div class="menu-edit-info">
                         Informasi HPP dan margin dapat dihitung berdasarkan data resep menu.
                     </div>
 
-                    <!-- TOMBOL -->
                     <div class="menu-edit-actions">
 
                         <a href="index.php" class="menu-btn-cancel">

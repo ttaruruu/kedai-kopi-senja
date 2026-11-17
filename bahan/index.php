@@ -25,7 +25,6 @@ $query = mysqli_query($conn, "SELECT * FROM bahan ORDER BY id DESC");
         <header class="dashboard-header">
             <div>
                 <h1>Data Bahan</h1>
-                <p>Kelola bahan baku Kedai Kopi Senja.</p>
             </div>
 
             <a href="tambah.php" class="btn-primary">
@@ -38,7 +37,6 @@ $query = mysqli_query($conn, "SELECT * FROM bahan ORDER BY id DESC");
             <div class="content-card">
     <div class="card-header">
         <h2>Daftar Bahan</h2>
-        <p>Data seluruh bahan baku yang tersedia.</p>
     </div>
 
             <div class="table-wrapper">

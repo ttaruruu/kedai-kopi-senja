@@ -104,14 +104,12 @@ include '../includes/head.php';
         <header class="dashboard-header">
             <div>
                 <h1>Edit Bahan</h1>
-                <p>Perbarui informasi bahan baku.</p>
             </div>
         </header>
 
         <section class="table-card">
             <div class="table-heading">
                 <h2>Form Edit Bahan</h2>
-                <p>Ubah informasi bahan berikut.</p>
             </div>
 
             <?php if ($error != ""): ?>

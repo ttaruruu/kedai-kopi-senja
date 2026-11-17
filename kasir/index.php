@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -7,22 +8,14 @@ if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Kasir') {
 }
 
 $page_title = "Daftar Pesanan";
+$active_page = "pesanan";
+
 include '../includes/head.php';
 ?>
 
 <div class="kasir-layout">
 
-    <aside class="kasir-sidebar">
-        <div class="kasir-brand">
-            <h2>KEDAI KOPI<br>SENJA</h2>
-        </div>
-
-        <nav class="kasir-navigation">
-            <a href="index.php" class="active">Daftar Pesanan</a>
-            <a href="buat-pesanan.php">Buat Pesanan</a>
-            <a href="pengaturan.php">Pengaturan</a>
-        </nav>
-    </aside>
+    <?php include '../includes/sidebar-kasir.php'; ?>
 
     <main class="kasir-main">
 
@@ -57,8 +50,8 @@ include '../includes/head.php';
                     </thead>
 
                     <tbody id="daftarPesanan">
-    <!-- Data pesanan akan ditampilkan dari database -->
-</tbody>
+                        <!-- Data pesanan akan ditampilkan dari database -->
+                    </tbody>
 
                 </table>
 
@@ -72,10 +65,10 @@ include '../includes/head.php';
 
 <script>
 const inputCari = document.getElementById('cariPesanan');
-const barisPesanan = document.querySelectorAll('#daftarPesanan tr');
 
 inputCari.addEventListener('input', function () {
     const kataKunci = this.value.toLowerCase();
+    const barisPesanan = document.querySelectorAll('#daftarPesanan tr');
 
     barisPesanan.forEach(function (baris) {
         const isiBaris = baris.textContent.toLowerCase();

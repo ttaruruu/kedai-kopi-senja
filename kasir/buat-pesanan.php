@@ -10,6 +10,7 @@ if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Kasir') {
 include '../config/database.php';
 
 $page_title = "Buat Pesanan";
+$active_page = "buat-pesanan";
 
 // Ambil menu aktif yang sudah memiliki resep
 $query = mysqli_query($conn, "
@@ -34,20 +35,8 @@ include '../includes/head.php';
 
 <div class="kasir-layout">
 
-    <!-- SIDEBAR -->
-    <aside class="kasir-sidebar">
-        <div class="kasir-brand">
-            <h2>KEDAI KOPI<br>SENJA</h2>
-        </div>
+    <?php include '../includes/sidebar-kasir.php'; ?>
 
-        <nav class="kasir-navigation">
-            <a href="index.php">Daftar Pesanan</a>
-            <a href="buat-pesanan.php" class="active">Buat Pesanan</a>
-            <a href="pengaturan.php">Pengaturan</a>
-        </nav>
-    </aside>
-
-    <!-- KONTEN -->
     <main class="kasir-main">
 
         <header class="kasir-topbar">
@@ -69,6 +58,7 @@ include '../includes/head.php';
                         <?php foreach ($daftar_menu as $menu): ?>
 
                             <div class="kasir-menu-item">
+
                                 <strong>
                                     <?= htmlspecialchars($menu['nama_menu']); ?>
                                 </strong>
@@ -78,6 +68,7 @@ include '../includes/head.php';
                                 </span>
 
                                 <div class="menu-quantity">
+
                                     <button
                                         type="button"
                                         class="btn-minus"
@@ -93,7 +84,9 @@ include '../includes/head.php';
                                         data-nama="<?= htmlspecialchars($menu['nama_menu'], ENT_QUOTES); ?>"
                                         data-harga="<?= $menu['harga']; ?>"
                                     >+</button>
+
                                 </div>
+
                             </div>
 
                         <?php endforeach; ?>
@@ -112,36 +105,55 @@ include '../includes/head.php';
                 <div class="kasir-order-options">
 
                     <div class="option-group">
+
                         <label for="pilihMeja">Pilih Meja</label>
 
                         <select id="pilihMeja">
+
                             <?php for ($i = 1; $i <= 10; $i++): ?>
+
                                 <option value="Meja <?= sprintf('%02d', $i); ?>">
                                     Meja <?= sprintf('%02d', $i); ?>
                                 </option>
+
                             <?php endfor; ?>
 
-                            <option value="Bawa Pulang">Bawa Pulang</option>
+                            <option value="Bawa Pulang">
+                                Bawa Pulang
+                            </option>
+
                         </select>
+
                     </div>
 
                     <div class="option-group">
+
                         <label>Metode Pembayaran</label>
 
                         <div class="payment-options">
-                            <button type="button" class="payment-btn active"
-                                data-payment="Tunai">
+
+                            <button
+                                type="button"
+                                class="payment-btn active"
+                                data-payment="Tunai"
+                            >
                                 Cash
                             </button>
 
-                            <button type="button" class="payment-btn"
-                                data-payment="QRIS">
+                            <button
+                                type="button"
+                                class="payment-btn"
+                                data-payment="QRIS"
+                            >
                                 QRIS
                             </button>
+
                         </div>
+
                     </div>
 
                 </div>
+
             </div>
 
             <!-- RINGKASAN BIAYA -->
@@ -175,7 +187,11 @@ include '../includes/head.php';
                     <strong id="total">Rp 0</strong>
                 </div>
 
-                <button type="button" class="btn-simpan-pesanan" disabled>
+                <button
+                    type="button"
+                    class="btn-simpan-pesanan"
+                    disabled
+                >
                     Simpan Pesanan
                 </button>
 
@@ -193,6 +209,7 @@ include '../includes/head.php';
         </section>
 
     </main>
+
 </div>
 
 <script>
@@ -205,7 +222,9 @@ function formatRupiah(angka) {
 
 // Tambah jumlah menu
 document.querySelectorAll(".btn-plus").forEach(function(button) {
+
     button.addEventListener("click", function() {
+
         const id = this.dataset.id;
         const nama = this.dataset.nama;
         const harga = Number(this.dataset.harga);
@@ -219,45 +238,61 @@ document.querySelectorAll(".btn-plus").forEach(function(button) {
         }
 
         keranjang[id].jumlah++;
+
         perbaruiPesanan();
+
     });
+
 });
 
 // Kurangi jumlah menu
 document.querySelectorAll(".btn-minus").forEach(function(button) {
+
     button.addEventListener("click", function() {
+
         const id = this.dataset.id;
 
         if (keranjang[id] && keranjang[id].jumlah > 0) {
+
             keranjang[id].jumlah--;
 
             if (keranjang[id].jumlah === 0) {
                 delete keranjang[id];
             }
+
         }
 
         perbaruiPesanan();
+
     });
+
 });
 
 // Pilih pembayaran
 document.querySelectorAll(".payment-btn").forEach(function(button) {
+
     button.addEventListener("click", function() {
+
         document.querySelectorAll(".payment-btn").forEach(function(btn) {
             btn.classList.remove("active");
         });
 
         this.classList.add("active");
+
         metodePembayaran = this.dataset.payment;
+
     });
+
 });
 
 // Hitung biaya
 function perbaruiPesanan() {
+
     let subtotal = 0;
     let html = "";
 
     for (const id in keranjang) {
+
         const item = keranjang[id];
 
         subtotal += item.harga * item.jumlah;
@@ -268,18 +303,23 @@ function perbaruiPesanan() {
         html += `
             <div class="ringkasan-row">
                 <span>${item.nama} x ${item.jumlah}</span>
-                <strong>${formatRupiah(item.harga * item.jumlah)}</strong>
+                <strong>
+                    ${formatRupiah(item.harga * item.jumlah)}
+                </strong>
             </div>
         `;
+
     }
 
-    // Perbarui angka menu yang sudah tidak ada di keranjang
+    // Reset jumlah menu yang sudah tidak dipilih
     document.querySelectorAll(".btn-plus").forEach(function(button) {
+
         const id = button.dataset.id;
 
         if (!keranjang[id]) {
             document.getElementById("jumlah-" + id).textContent = 0;
         }
+
     });
 
     if (html === "") {
@@ -291,10 +331,19 @@ function perbaruiPesanan() {
     const total = subtotal + biayaLayanan + pajak;
 
     document.getElementById("ringkasanItem").innerHTML = html;
-    document.getElementById("subtotal").textContent = formatRupiah(subtotal);
-    document.getElementById("layanan").textContent = formatRupiah(biayaLayanan);
-    document.getElementById("pajak").textContent = formatRupiah(pajak);
-    document.getElementById("total").textContent = formatRupiah(total);
+
+    document.getElementById("subtotal").textContent =
+        formatRupiah(subtotal);
+
+    document.getElementById("layanan").textContent =
+        formatRupiah(biayaLayanan);
+
+    document.getElementById("pajak").textContent =
+        formatRupiah(pajak);
+
+    document.getElementById("total").textContent =
+        formatRupiah(total);
+
 }
 </script>
 

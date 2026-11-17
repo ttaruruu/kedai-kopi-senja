@@ -22,7 +22,6 @@ include '../includes/head.php';
         <div class="page-header">
             <div>
                 <h1>Laporan Penjualan</h1>
-                <p>Pantau pendapatan dan aktivitas penjualan kedai.</p>
             </div>
 
             <button class="btn-primary" onclick="window.print()">

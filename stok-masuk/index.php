@@ -22,7 +22,6 @@ include '../includes/head.php';
         <div class="page-header">
             <div>
                 <h1>Stok Masuk</h1>
-                <p>Catat dan pantau penambahan persediaan bahan.</p>
             </div>
         </div>
 
@@ -30,10 +29,6 @@ include '../includes/head.php';
             <div class="stock-info-text">
                 <span>INFORMASI PEMBARUAN HARGA</span>
                 <h3>Data Harga Bahan dari Supplier</h3>
-                <p>
-                    Harga bahan dapat diperbarui melalui layanan supplier.
-                    Jika layanan tidak tersedia, gunakan harga terakhir yang tersimpan.
-                </p>
             </div>
             <div class="stock-info-status">
                 <span class="stock-dot"></span>
@@ -46,7 +41,6 @@ include '../includes/head.php';
             <div class="stock-section-title">
                 <div>
                     <h2>Tambah Stok Masuk</h2>
-                    <p>Masukkan informasi pembelian bahan.</p>
                 </div>
             </div>
 

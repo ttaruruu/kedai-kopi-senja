@@ -95,7 +95,6 @@ include '../includes/head.php';
         <div class="page-header">
             <div>
                 <h1>Data Resep</h1>
-                <p>Kelola komposisi bahan untuk setiap menu.</p>
             </div>
         </div>
 

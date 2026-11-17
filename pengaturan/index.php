@@ -22,7 +22,6 @@ include '../includes/head.php';
         <div class="page-header">
             <div>
                 <h1>Pengaturan</h1>
-                <p>Kelola informasi akun dan pengaturan sistem.</p>
             </div>
         </div>
 
@@ -33,7 +32,6 @@ include '../includes/head.php';
             <div class="setting-heading">
                 <div>
                     <h2>Informasi Akun</h2>
-                    <p>Informasi akun Manajer yang sedang digunakan.</p>
                 </div>
             </div>
 
@@ -73,7 +71,6 @@ include '../includes/head.php';
             <div class="setting-heading">
                 <div>
                     <h2>Keamanan Akun</h2>
-                    <p>Perbarui password akun Manajer.</p>
                 </div>
             </div>
 
@@ -103,39 +100,7 @@ include '../includes/head.php';
 
         </div>
 
-        <!-- AKUN PELANGGAN -->
-
-        <div class="content-card setting-card">
-
-            <div class="setting-heading">
-                <div>
-                    <h2>Pengelolaan Akun Pelanggan</h2>
-                    <p>Atur akses akun pelanggan yang mengalami kendala login.</p>
-                </div>
-            </div>
-
-            <div class="customer-setting">
-
-                <div class="customer-setting-icon">
-                    <span>01</span>
-                </div>
-
-                <div class="customer-setting-text">
-                    <h3>Reset Password Pelanggan</h3>
-                    <p>
-                        Kasir dapat membantu mengatur ulang password
-                        pelanggan yang lupa password.
-                    </p>
-                </div>
-
-                <a href="../kasir/pelanggan.php" class="btn-secondary">
-                    Kelola Pelanggan
-                </a>
-
-            </div>
-
-        </div>
-
+        
     </main>
 
 </div>
