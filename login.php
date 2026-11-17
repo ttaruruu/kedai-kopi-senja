@@ -40,7 +40,7 @@ if (isset($_POST['login'])) {
         if ($user['role'] == 'Manajer') {
             header("Location: manajer.php");
         } else {
-            header("Location: index.php");
+            header("Location: kasir/index.php");
         }
         exit;
 

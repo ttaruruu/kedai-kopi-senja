@@ -2310,3 +2310,1024 @@ a {
         min-width: 180px;
     }
 }
+
+/* =====================================
+   KASIR - DAFTAR PESANAN
+===================================== */
+
+.kasir-layout,
+.kasir-layout * {
+    box-sizing: border-box;
+}
+
+.kasir-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: #f4e9d8;
+    color: #3d2419;
+    font-family: Arial, sans-serif;
+}
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.kasir-sidebar {
+    width: 145px;
+    min-height: 100vh;
+    flex-shrink: 0;
+    padding: 20px 11px;
+    background: #3d2419;
+}
+
+.kasir-brand {
+    margin-bottom: 28px;
+    padding: 0 0 0 0;
+}
+
+.kasir-brand h2 {
+    margin: 0;
+    color: #fff7ed;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+.kasir-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kasir-navigation a {
+    display: block;
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 5px;
+    color: #fff7ed;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.kasir-navigation a.active,
+.kasir-navigation a:hover {
+    background: #ed792e;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* =====================================
+   KONTEN UTAMA
+===================================== */
+
+.kasir-main {
+    flex: 1;
+    min-width: 0;
+    background: #f4e9d8;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.kasir-topbar {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 21px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+}
+
+.kasir-topbar h1 {
+    margin: 0;
+    color: #3d2419;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.kasir-role {
+    min-width: 76px;
+    padding: 5px 18px;
+    border-radius: 12px;
+    background: #ed792e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* =====================================
+   AREA DAFTAR PESANAN
+===================================== */
+
+.kasir-order-content {
+    width: 100%;
+    min-height: calc(100vh - 56px);
+    padding: 14px 21px 25px;
+    background: #f4e9d8;
+}
+
+/* =====================================
+   PENCARIAN
+===================================== */
+
+.kasir-search {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.kasir-search label {
+    display: block;
+    margin-bottom: 6px;
+    color: #3d2419;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.kasir-search input {
+    display: block;
+    width: 305px;
+    max-width: 100%;
+    height: 33px;
+    padding: 0 10px;
+    border: 1px solid #e5d7c8;
+    border-radius: 5px;
+    outline: none;
+    background: #fff;
+    color: #3d2419;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+.kasir-search input:focus {
+    border-color: #ed792e;
+}
+
+/* =====================================
+   TABEL PESANAN
+===================================== */
+
+.kasir-order-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: transparent;
+}
+
+.kasir-order-table {
+    width: 100%;
+    min-width: 550px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    color: #4b2e22;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* HEADER TABEL */
+
+.kasir-order-table thead th {
+    padding: 10px 8px;
+    background: #fff5e9;
+    color: #765746;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* LEBAR KOLOM */
+
+.kasir-order-table th:nth-child(1),
+.kasir-order-table td:nth-child(1) {
+    width: 34%;
+}
+
+.kasir-order-table th:nth-child(2),
+.kasir-order-table td:nth-child(2) {
+    width: 20%;
+}
+
+.kasir-order-table th:nth-child(3),
+.kasir-order-table td:nth-child(3) {
+    width: 17%;
+}
+
+.kasir-order-table th:nth-child(4),
+.kasir-order-table td:nth-child(4) {
+    width: 29%;
+}
+
+/* ISI TABEL */
+
+.kasir-order-table tbody td {
+    padding: 10px 8px;
+    background: #fff;
+    color: #4b2e22;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.kasir-order-table tbody tr td:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.kasir-order-table tbody tr td:last-child {
+    border-radius: 0 4px 4px 0;
+}
+
+/* =====================================
+   STATUS PESANAN
+===================================== */
+
+.status-baru {
+    color: #ed792e;
+}
+
+.status-diproses {
+    color: #269b8c;
+}
+
+.status-selesai {
+    color: #9b8b7d;
+}
+
+/* =====================================
+   TOMBOL AKSI
+===================================== */
+
+.aksi-proses,
+.aksi-batalkan,
+.aksi-selesai,
+.aksi-struk {
+    color: #ed792e;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.aksi-proses:hover,
+.aksi-batalkan:hover,
+.aksi-selesai:hover,
+.aksi-struk:hover {
+    text-decoration: underline;
+}
+
+.aksi-pemisah {
+    margin: 0 5px;
+    color: #ed792e;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+
+    .kasir-sidebar {
+        width: 125px;
+        padding: 18px 9px;
+    }
+
+    .kasir-brand h2 {
+        font-size: 14px;
+    }
+
+    .kasir-navigation a {
+        padding: 9px 8px;
+        font-size: 11px;
+    }
+
+    .kasir-topbar {
+        padding: 0 14px;
+    }
+
+    .kasir-topbar h1 {
+        font-size: 18px;
+    }
+
+    .kasir-order-content {
+        padding: 14px;
+    }
+
+    .kasir-role {
+        min-width: 65px;
+        padding: 5px 12px;
+    }
+}
+
+
+/* =====================================
+   KASIR - BUAT PESANAN
+===================================== */
+
+.kasir-create-content,
+.kasir-create-content * {
+    box-sizing: border-box;
+}
+
+.kasir-create-content {
+    padding: 18px 22px;
+    min-height: calc(100vh - 59px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(240px, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* =====================================
+   KARTU PILIH MENU
+===================================== */
+
+.kasir-menu-card {
+    background: #fff;
+    border-radius: 9px;
+    padding: 22px 18px;
+    min-height: 415px;
+    min-width: 0;
+}
+
+.kasir-menu-card h3,
+.kasir-summary-card-dark h3 {
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 18px;
+}
+
+.kasir-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.kasir-menu-item {
+    min-height: 43px;
+    width: 100%;
+    background: #fff2e6;
+    border-radius: 7px;
+    padding: 11px 13px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(75px, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 11px;
+}
+
+.kasir-menu-item strong {
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.menu-price {
+    color: #927b6c;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.menu-quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    white-space: nowrap;
+}
+
+.menu-quantity button {
+    border: none;
+    background: transparent;
+    color: #3d2419;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 2px;
+    line-height: 1;
+}
+
+.menu-quantity button:hover {
+    color: #ed792e;
+}
+
+.menu-quantity span {
+    min-width: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.menu-empty {
+    padding: 30px 10px;
+    color: #927b6c;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =====================================
+   MEJA DAN METODE PEMBAYARAN
+===================================== */
+
+.kasir-order-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+    align-items: start;
+}
+
+.option-group {
+    min-width: 0;
+}
+
+.option-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.option-group select {
+    width: 100%;
+    height: 33px;
+    padding: 0 10px;
+
+    border: 1px solid #e6d5c4;
+    border-radius: 5px;
+
+    background: white;
+    color: #4b2e22;
+    font-size: 11px;
+    outline: none;
+}
+
+.option-group select:focus {
+    border-color: #ed792e;
+}
+
+.payment-options {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.payment-btn {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    background: #aa9b91;
+    color: white;
+
+    border-radius: 15px;
+    padding: 8px 12px;
+
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.payment-btn:hover {
+    background: #927b6c;
+}
+
+.payment-btn.active {
+    background: #ed792e;
+}
+
+/* =====================================
+   RINGKASAN BIAYA
+===================================== */
+
+.kasir-summary-card-dark {
+    background: #3d2419;
+    color: #fff7ed;
+
+    border-radius: 9px;
+    padding: 25px 20px;
+
+    min-height: 415px;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.kasir-summary-card-dark h3 {
+    margin-bottom: 25px;
+}
+
+.ringkasan-item {
+    max-height: 125px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+
+    font-size: 11px;
+    color: #e9d6c4;
+}
+
+.ringkasan-item p {
+    color: #c9b5a4;
+}
+
+.ringkasan-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 11px;
+}
+
+.ringkasan-row span {
+    min-width: 0;
+}
+
+.ringkasan-row strong {
+    white-space: nowrap;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 0 0 20px;
+    gap: 10px;
+
+    font-size: 11px;
+}
+
+.summary-line strong {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.summary-divider {
+    flex-shrink: 0;
+    height: 3px;
+    background: #b9a99c;
+    margin: 20px 0 17px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+    font-size: 13px;
+    font-weight: bold;
+
+    margin: 0 0 50px;
+}
+
+.summary-total strong {
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+/* =====================================
+   TOMBOL SIMPAN DAN BATAL
+===================================== */
+
+.btn-simpan-pesanan,
+.btn-batal-pesanan {
+    width: 100%;
+    display: block;
+
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+
+    padding: 10px;
+    font-size: 11px;
+    font-weight: bold;
+
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.btn-simpan-pesanan {
+    background: #ed792e;
+    color: white;
+    cursor: pointer;
+    opacity: 1;
+    transition: background 0.2s;
+}
+
+.btn-simpan-pesanan:hover {
+    background: #d96520;
+}
+
+.btn-simpan-pesanan:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.btn-batal-pesanan {
+    background: #fff;
+    color: #3d2419;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-batal-pesanan:hover {
+    background: #f2e8df;
+}
+
+.save-note {
+    display: block;
+    color: #c9b5a4;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 850px) {
+    .kasir-create-content {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px;
+    }
+
+    .kasir-menu-card {
+        min-height: auto;
+    }
+
+    .kasir-summary-card-dark {
+        min-height: auto;
+    }
+
+    .summary-total {
+        margin-bottom: 30px;
+    }
+}
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 550px) {
+    .kasir-create-content {
+        padding: 12px;
+        gap: 15px;
+    }
+
+    .kasir-menu-card {
+        padding: 18px 13px;
+    }
+
+    .kasir-order-options {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .kasir-menu-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .menu-price {
+        display: none;
+    }
+
+    .kasir-summary-card-dark {
+        padding: 20px 16px;
+    }
+}
+
+
+
+/* =====================================
+   KASIR - PENGATURAN AKUN
+===================================== */
+
+.kasir-settings-content,
+.kasir-settings-content * {
+    box-sizing: border-box;
+}
+
+.kasir-settings-content {
+    padding: 18px 22px;
+    min-height: calc(100vh - 59px);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+/* =====================================
+   SETTINGS CARD
+===================================== */
+
+.settings-card {
+    background: #fff;
+    border-radius: 9px;
+    padding: 24px 20px;
+    min-width: 0;
+    min-height: 265px;
+}
+
+.settings-heading {
+    margin-bottom: 25px;
+}
+
+.settings-heading h3 {
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0 0 7px;
+    color: #3d2419;
+}
+
+.settings-heading p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #927b6c;
+    margin: 0;
+}
+
+/* =====================================
+   FORM PROFIL STAFF
+===================================== */
+
+.staff-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #eee2d5;
+}
+
+.staff-avatar {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f4e3d1;
+    color: #4b2e22;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.staff-info h4 {
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+.staff-info span {
+    color: #ed792e;
+    font-size: 11px;
+}
+
+.staff-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-top: 20px;
+}
+
+.staff-detail div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.staff-detail span {
+    color: #927b6c;
+    font-size: 11px;
+}
+
+.staff-detail strong {
+    color: #4b2e22;
+    font-size: 12px;
+}
+
+/* =====================================
+   INPUT FORM PENGATURAN
+===================================== */
+
+.settings-card form {
+    width: 100%;
+}
+
+.settings-card label,
+.customer-search label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: #3d2419;
+    margin-bottom: 7px;
+}
+
+.settings-card input,
+.settings-card select,
+.customer-search input {
+    display: block;
+    width: 100%;
+    height: 33px;
+
+    padding: 0 10px;
+    border: 1px solid #e5d7c8;
+    border-radius: 5px;
+
+    background: #fff;
+    color: #765746;
+    font-size: 11px;
+
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.settings-card input:focus,
+.settings-card select:focus,
+.customer-search input:focus {
+    border-color: #ed792e;
+}
+
+/* JARAK ANTAR FORM */
+
+.settings-card .form-group {
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   TOMBOL PENGATURAN
+===================================== */
+
+.settings-card button {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 15px;
+
+    background: #ed792e;
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+.settings-card button:hover {
+    background: #d96520;
+}
+
+/* TOMBOL SIMPAN DAN BATAL */
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 65px;
+}
+
+.settings-actions button {
+    min-width: 86px;
+    height: 30px;
+    padding: 0 13px;
+}
+
+.settings-actions .btn-cancel,
+.settings-actions .btn-batal {
+    background: #fff;
+    color: #3d2419;
+    border: 1px solid #e5d7c8;
+}
+
+.settings-actions .btn-cancel:hover,
+.settings-actions .btn-batal:hover {
+    background: #f8eee5;
+}
+
+/* =====================================
+   RESET PASSWORD
+===================================== */
+
+.customer-search {
+    margin-bottom: 20px;
+}
+
+.customer-search input {
+    height: 33px;
+}
+
+.btn-reset-password {
+    display: block;
+    width: 100%;
+    height: 33px;
+    margin-top: 36px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #ed792e;
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-reset-password:hover {
+    background: #d96520;
+}
+
+/* =====================================
+   TABEL PELANGGAN
+===================================== */
+
+.customer-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.customer-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    text-align: left;
+    font-size: 11px;
+}
+
+.customer-table th {
+    background: #fff2e6;
+    padding: 12px;
+    color: #765746;
+}
+
+.customer-table td {
+    background: #fffaf5;
+    padding: 13px 12px;
+    color: #4b2e22;
+}
+
+.customer-empty {
+    text-align: center;
+    color: #927b6c !important;
+    padding: 30px !important;
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 850px) {
+    .kasir-settings-content {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .settings-card {
+        min-height: auto;
+    }
+
+    .settings-actions {
+        margin-top: 35px;
+    }
+}
+
+/* =====================================
+   RESPONSIVE MOBILE
+===================================== */
+
+@media (max-width: 550px) {
+    .kasir-settings-content {
+        padding: 12px;
+        gap: 15px;
+    }
+
+    .settings-card {
+        padding: 18px 15px;
+    }
+
+    .staff-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-actions {
+        margin-top: 30px;
+    }
+
+    .settings-actions button {
+        flex: 1;
+    }
+}
