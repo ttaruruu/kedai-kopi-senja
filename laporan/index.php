@@ -7,7 +7,7 @@ if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
     exit;
 }
 
-$page_title = "Laporan";
+$page_title = "Laporan - Kedai Kopi Senja";
 $active_page = "laporan";
 
 include '../includes/head.php';
@@ -17,31 +17,29 @@ include '../includes/head.php';
 
     <?php include '../includes/sidebar.php'; ?>
 
-    <main class="main-content">
+    <main class="dashboard-content">
 
-        <div class="page-header">
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <h1>Laporan Penjualan</h1>
+            <span class="role-badge">Manajer</span>
+        </header>
+
+        <!-- FILTER PERIODE -->
+        <section class="report-filter">
             <div>
-                <h1>Laporan Penjualan</h1>
-            </div>
-
-            <button class="btn-primary" onclick="window.print()">
-                Cetak Laporan
-            </button>
-        </div>
-
-        <div class="report-filter">
-            <div>
-                <label>Periode Laporan</label>
-                <select>
-                    <option>Hari Ini</option>
-                    <option>7 Hari Terakhir</option>
-                    <option>Bulan Ini</option>
-                    <option>Tahun Ini</option>
+                <label for="periode">Periode Laporan</label>
+                <select id="periode" name="periode">
+                    <option value="hari">Hari Ini</option>
+                    <option value="minggu">7 Hari Terakhir</option>
+                    <option value="bulan">Bulan Ini</option>
+                    <option value="tahun">Tahun Ini</option>
                 </select>
             </div>
-        </div>
+        </section>
 
-        <div class="report-summary">
+        <!-- RINGKASAN -->
+        <section class="report-summary">
 
             <div class="report-card">
                 <span>Total Pendapatan</span>
@@ -67,11 +65,13 @@ include '../includes/head.php';
                 <p>Jumlah seluruh porsi</p>
             </div>
 
-        </div>
+        </section>
 
-        <div class="report-grid">
+        <!-- GRAFIK DAN MENU TERLARIS -->
+        <section class="report-grid">
 
             <div class="content-card report-chart">
+
                 <div class="report-title">
                     <h2>Grafik Penjualan</h2>
                     <span>Ringkasan pendapatan harian</span>
@@ -79,39 +79,49 @@ include '../includes/head.php';
 
                 <div class="chart-placeholder">
                     <div class="chart-bars">
+
                         <div class="chart-item">
                             <div class="chart-bar" style="height: 35%;"></div>
                             <span>Sen</span>
                         </div>
+
                         <div class="chart-item">
                             <div class="chart-bar" style="height: 55%;"></div>
                             <span>Sel</span>
                         </div>
+
                         <div class="chart-item">
                             <div class="chart-bar" style="height: 45%;"></div>
                             <span>Rab</span>
                         </div>
+
                         <div class="chart-item">
                             <div class="chart-bar" style="height: 75%;"></div>
                             <span>Kam</span>
                         </div>
+
                         <div class="chart-item">
                             <div class="chart-bar" style="height: 60%;"></div>
                             <span>Jum</span>
                         </div>
+
                         <div class="chart-item">
                             <div class="chart-bar" style="height: 90%;"></div>
                             <span>Sab</span>
                         </div>
+
                         <div class="chart-item">
                             <div class="chart-bar" style="height: 70%;"></div>
                             <span>Min</span>
                         </div>
+
                     </div>
                 </div>
+
             </div>
 
             <div class="content-card report-best">
+
                 <div class="report-title">
                     <h2>Menu Terlaris</h2>
                     <span>Menu dengan penjualan tertinggi</span>
@@ -120,35 +130,47 @@ include '../includes/head.php';
                 <div class="report-empty">
                     Belum ada data penjualan.
                 </div>
+
             </div>
 
-        </div>
+        </section>
 
-        <div class="content-card report-history">
-            <div class="report-title">
-                <h2>Riwayat Penjualan</h2>
-                <span>Daftar transaksi berdasarkan periode</span>
+        <!-- RIWAYAT PENJUALAN -->
+        <section class="content-card report-history">
+
+            <div class="card-header">
+                <div class="report-title">
+                    <h2>Riwayat Penjualan</h2>
+                    <span>Daftar transaksi berdasarkan periode</span>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="window.print()">
+                    Cetak Laporan
+                </button>
             </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Tanggal</th>
-                        <th>Jumlah Transaksi</th>
-                        <th>Total Pendapatan</th>
-                    </tr>
-                </thead>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tanggal</th>
+                            <th>Jumlah Transaksi</th>
+                            <th>Total Pendapatan</th>
+                        </tr>
+                    </thead>
 
-                <tbody>
-                    <tr>
-                        <td colspan="4" style="text-align:center;">
-                            Belum ada data laporan.
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+                    <tbody>
+                        <tr>
+                            <td colspan="4" style="text-align: center;">
+                                Belum ada data laporan.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
 
     </main>
 

@@ -93,9 +93,8 @@ include '../includes/head.php';
 
         <!-- HEADER -->
         <div class="page-header">
-            <div>
                 <h1>Data Resep</h1>
-            </div>
+                <span class="role-badge">Manajer</span>
         </div>
 
         <!-- CARD RESEP -->

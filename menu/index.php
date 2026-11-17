@@ -33,19 +33,17 @@ $query = mysqli_query($conn, "
     <main class="main-content">
 
         <div class="page-header">
-            <div>
                 <h1>Data Menu</h1>
-            </div>
-
-            <a href="tambah.php" class="btn-primary">
-                + Tambah Menu
-            </a>
+                <span class="role-badge">Manajer</span>
         </div>
 
         <div class="content-card">
 
             <div class="table-header">
                 <h2>Daftar Menu</h2>
+                <a href="tambah.php" class="btn-primary">
+                + Tambah Menu
+            </a>
             </div>
 
             <table>

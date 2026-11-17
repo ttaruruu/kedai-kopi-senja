@@ -3414,3 +3414,288 @@ a {
     z-index: 100;
     flex-shrink: 0;
 }
+
+
+/* =====================================================
+   TIPOGRAFI SESUAI MOCKUP KEDAI KOPI SENJA
+===================================================== */
+
+/* Body tetap sans-serif agar nyaman dibaca */
+body,
+button,
+input,
+select,
+textarea {
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Judul halaman dan nama brand memakai serif seperti mockup */
+.page-header h1,
+.dashboard-header h1,
+.report-page-header h1,
+.kasir-topbar h1,
+.sidebar-brand h2,
+.kasir-brand h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* Header putih: judul di kiri, label role selalu di kanan */
+.page-header,
+.dashboard-header,
+.report-page-header,
+.kasir-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.role-badge,
+.kasir-role {
+    margin-left: auto;
+    flex: 0 0 auto;
+}
+
+/* Baris tombol aksi berada DI BAWAH header putih */
+.page-actions,
+.header-actions,
+.kasir-page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    padding: 0 25px 16px;
+    background: var(--cream, #f4e9d8);
+}
+
+.page-actions button,
+.page-actions a,
+.header-actions button,
+.header-actions a,
+.kasir-page-actions button,
+.kasir-page-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 8px 15px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--orange, #ed792e);
+    color: #fff;
+    font: 600 12px 'DM Sans', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.page-actions button:hover,
+.page-actions a:hover,
+.header-actions button:hover,
+.header-actions a:hover,
+.kasir-page-actions button:hover,
+.kasir-page-actions a:hover {
+    filter: brightness(.95);
+}
+
+@media (max-width: 700px) {
+    .page-actions,
+    .header-actions,
+    .kasir-page-actions {
+        justify-content: flex-start;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+/* HEADER RIWAYAT LAPORAN */
+.report-history > .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.report-history .report-title h2 {
+    margin: 0 0 5px;
+}
+
+.report-history .report-title span {
+    display: block;
+}
+
+.report-history .btn-primary {
+    flex-shrink: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.header-actions a {
+    text-decoration: none;
+}
+
+/* AREA DASHBOARD */
+.dashboard-page {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* PESAN SINKRONISASI */
+.supplier-alert {
+    position: static;
+    display: block;
+    width: auto;
+    margin: 20px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.supplier-alert.success {
+    background: #e5f3e8;
+    color: #28643a;
+}
+
+.supplier-alert.error {
+    background: #fbe8e6;
+    color: #a33228;
+}
+
+
+/* =========================================
+   HEADER DAFTAR BAHAN
+========================================= */
+
+.content-card > .card-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 40px;
+
+    gap: 15px;
+    margin: 0 0 18px;
+    padding: 0;
+
+    background: transparent;
+    box-sizing: border-box;
+}
+
+/* Judul Daftar Bahan */
+.content-card > .card-header h2 {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 0;
+
+    font-size: 17px;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--brown-dark);
+}
+
+/* Area tombol khusus di samping judul */
+.content-card > .card-header .header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: auto;
+    max-width: 100%;
+    gap: 10px;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+}
+
+/* Tombol sinkronkan */
+.content-card > .card-header .btn-secondary {
+    min-height: 38px;
+    padding: 0 16px;
+
+    background: var(--green);
+    border: none;
+    border-radius: 6px;
+
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    opacity: 1;
+    visibility: visible;
+}
+
+.content-card > .card-header .btn-secondary:hover {
+    background: #536e53;
+    color: #ffffff;
+    opacity: 1;
+}
+
+/* Tombol tambah bahan */
+.content-card > .card-header .btn-primary {
+    min-height: 38px;
+    padding: 0 16px;
+
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+/* Tabel */
+.content-card > .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.content-card > .table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 600px) {
+    .content-card > .card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .content-card > .card-header .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}

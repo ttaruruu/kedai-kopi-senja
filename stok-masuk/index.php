@@ -20,9 +20,8 @@ include '../includes/head.php';
     <main class="main-content">
 
         <div class="page-header">
-            <div>
                 <h1>Stok Masuk</h1>
-            </div>
+                <span class="role-badge">Manajer</span>
         </div>
 
         <div class="stock-info">
