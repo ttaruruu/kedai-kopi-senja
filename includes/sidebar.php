@@ -6,7 +6,6 @@
         <h2>KEDAI KOPI<br>SENJA</h2>
     </div>
 
-    <p class="sidebar-label">MENU UTAMA</p>
 
     <nav class="sidebar-menu">
 

@@ -1,18 +1,218 @@
 
 <?php
 session_start();
+include '../config/database.php';
 
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Kasir') {
     header("Location: ../login.php");
     exit;
 }
 
-include '../config/database.php';
-
 $page_title = "Buat Pesanan";
 $active_page = "buat-pesanan";
 
-// Ambil menu aktif yang sudah memiliki resep
+$error_message = '';
+
+if (empty($_SESSION['csrf_pesanan'])) {
+    $_SESSION['csrf_pesanan'] = bin2hex(random_bytes(32));
+}
+
+/* =====================================
+   PROSES SIMPAN PESANAN
+===================================== */
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    try {
+
+        if (
+            !isset($_POST['csrf_token']) ||
+            !hash_equals($_SESSION['csrf_pesanan'], $_POST['csrf_token'])
+        ) {
+            throw new Exception("Permintaan tidak valid. Silakan muat ulang halaman.");
+        }
+
+        $nomor_meja_input = $_POST['nomor_meja'] ?? '';
+        $metode_pembayaran = $_POST['metode_pembayaran'] ?? '';
+
+        if ($nomor_meja_input === 'Bawa Pulang') {
+            $nomor_meja = 0;
+        } else {
+            $nomor_meja = filter_var($nomor_meja_input, FILTER_VALIDATE_INT);
+
+            if ($nomor_meja === false || $nomor_meja < 1 || $nomor_meja > 10) {
+                throw new Exception("Nomor meja tidak valid.");
+            }
+        }
+
+        if (!in_array($metode_pembayaran, ['Tunai', 'QRIS'], true)) {
+            throw new Exception("Metode pembayaran tidak valid.");
+        }
+
+        $keranjang_post = json_decode($_POST['keranjang'] ?? '', true);
+
+        if (!is_array($keranjang_post) || empty($keranjang_post)) {
+            throw new Exception("Pilih minimal satu menu terlebih dahulu.");
+        }
+
+        $conn->begin_transaction();
+
+        $daftar_pesanan = [];
+        $subtotal = 0;
+
+        /* Ambil harga asli dari database */
+        $stmt_menu = mysqli_prepare($conn, "
+            SELECT m.id, m.nama_menu, m.harga
+            FROM menu m
+            WHERE m.id = ?
+            AND m.status = 'Aktif'
+            AND EXISTS (
+                SELECT 1 FROM resep r
+                WHERE r.menu_id = m.id
+            )
+        ");
+
+        if (!$stmt_menu) {
+            throw new Exception(mysqli_error($conn));
+        }
+
+        foreach ($keranjang_post as $id => $jumlah) {
+
+            $menu_id = filter_var($id, FILTER_VALIDATE_INT);
+            $jumlah = filter_var($jumlah, FILTER_VALIDATE_INT);
+
+            if (
+                $menu_id === false ||
+                $menu_id < 1 ||
+                $jumlah === false ||
+                $jumlah < 1 ||
+                $jumlah > 99
+            ) {
+                throw new Exception("Data menu atau jumlah tidak valid.");
+            }
+
+            mysqli_stmt_bind_param($stmt_menu, "i", $menu_id);
+            mysqli_stmt_execute($stmt_menu);
+
+            $hasil_menu = mysqli_stmt_get_result($stmt_menu);
+            $menu = mysqli_fetch_assoc($hasil_menu);
+
+            if (!$menu) {
+                throw new Exception("Ada menu yang tidak aktif atau belum memiliki resep.");
+            }
+
+            $harga = (float) $menu['harga'];
+            $total_item = $harga * $jumlah;
+
+            $subtotal += $total_item;
+
+            $daftar_pesanan[] = [
+                'id' => (int) $menu['id'],
+                'nama' => $menu['nama_menu'],
+                'harga' => $harga,
+                'jumlah' => $jumlah,
+                'subtotal' => $total_item
+            ];
+        }
+
+        mysqli_stmt_close($stmt_menu);
+
+        if (empty($daftar_pesanan)) {
+            throw new Exception("Keranjang pesanan masih kosong.");
+        }
+
+        /* Hitung biaya */
+        $biaya_layanan = $subtotal * 0.05;
+        $pajak = ($subtotal + $biaya_layanan) * 0.10;
+        $total = $subtotal + $biaya_layanan + $pajak;
+
+        /* Simpan data pesanan */
+        $kasir_id = (int) $_SESSION['id'];
+
+        $stmt_pesanan = mysqli_prepare($conn, "
+            INSERT INTO pesanan
+            (nomor_meja, kasir_id, subtotal, biaya_layanan, pajak, total, metode_pembayaran)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        ");
+
+        if (!$stmt_pesanan) {
+            throw new Exception(mysqli_error($conn));
+        }
+
+        mysqli_stmt_bind_param(
+            $stmt_pesanan,
+            "iidddds",
+            $nomor_meja,
+            $kasir_id,
+            $subtotal,
+            $biaya_layanan,
+            $pajak,
+            $total,
+            $metode_pembayaran
+        );
+
+        if (!mysqli_stmt_execute($stmt_pesanan)) {
+            throw new Exception(mysqli_stmt_error($stmt_pesanan));
+        }
+
+        $pesanan_id = mysqli_insert_id($conn);
+        mysqli_stmt_close($stmt_pesanan);
+
+        /* Simpan detail pesanan */
+        $stmt_detail = mysqli_prepare($conn, "
+            INSERT INTO detail_pesanan
+            (pesanan_id, menu_id, nama_menu, harga, jumlah, subtotal)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ");
+
+        if (!$stmt_detail) {
+            throw new Exception(mysqli_error($conn));
+        }
+
+        foreach ($daftar_pesanan as $item) {
+
+            $menu_id = $item['id'];
+            $nama_menu = $item['nama'];
+            $harga = $item['harga'];
+            $jumlah = $item['jumlah'];
+            $subtotal_item = $item['subtotal'];
+
+            mysqli_stmt_bind_param(
+                $stmt_detail,
+                "iisdid",
+                $pesanan_id,
+                $menu_id,
+                $nama_menu,
+                $harga,
+                $jumlah,
+                $subtotal_item
+            );
+
+            if (!mysqli_stmt_execute($stmt_detail)) {
+                throw new Exception(mysqli_stmt_error($stmt_detail));
+            }
+        }
+
+        mysqli_stmt_close($stmt_detail);
+
+        $conn->commit();
+
+        unset($_SESSION['csrf_pesanan']);
+
+        header("Location: index.php?pesanan=berhasil");
+        exit;
+
+    } catch (Throwable $e) {
+
+        $conn->rollback();
+        $error_message = $e->getMessage();
+    }
+}
+
+/* =====================================
+   AMBIL MENU AKTIF YANG MEMILIKI RESEP
+===================================== */
+
 $query = mysqli_query($conn, "
     SELECT m.id, m.nama_menu, m.harga
     FROM menu m
@@ -44,109 +244,132 @@ include '../includes/head.php';
             <span class="kasir-role">Kasir</span>
         </header>
 
-        <section class="kasir-create-content">
+        <form method="POST" id="formPesanan">
 
-            <!-- PILIH MENU -->
-            <div class="kasir-menu-card">
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= htmlspecialchars($_SESSION['csrf_pesanan']); ?>"
+            >
 
-                <h3>Pilih menu</h3>
+            <input
+                type="hidden"
+                name="keranjang"
+                id="inputKeranjang"
+            >
 
-                <div class="kasir-menu-list">
+            <section class="kasir-create-content">
 
-                    <?php if (count($daftar_menu) > 0): ?>
+                <!-- PILIH MENU -->
+                <div class="kasir-menu-card">
 
-                        <?php foreach ($daftar_menu as $menu): ?>
+                    <h3>Pilih menu</h3>
 
-                            <div class="kasir-menu-item">
+                    <div class="kasir-menu-list">
 
-                                <strong>
-                                    <?= htmlspecialchars($menu['nama_menu']); ?>
-                                </strong>
+                        <?php if (count($daftar_menu) > 0): ?>
 
-                                <span class="menu-price">
-                                    Rp <?= number_format($menu['harga'], 0, ',', '.'); ?>
-                                </span>
+                            <?php foreach ($daftar_menu as $menu): ?>
 
-                                <div class="menu-quantity">
+                                <div class="kasir-menu-item">
 
-                                    <button
-                                        type="button"
-                                        class="btn-minus"
-                                        data-id="<?= $menu['id']; ?>"
-                                    >-</button>
+                                    <strong>
+                                        <?= htmlspecialchars($menu['nama_menu']); ?>
+                                    </strong>
 
-                                    <span id="jumlah-<?= $menu['id']; ?>">0</span>
+                                    <span class="menu-price">
+                                        Rp <?= number_format($menu['harga'], 0, ',', '.'); ?>
+                                    </span>
 
-                                    <button
-                                        type="button"
-                                        class="btn-plus"
-                                        data-id="<?= $menu['id']; ?>"
-                                        data-nama="<?= htmlspecialchars($menu['nama_menu'], ENT_QUOTES); ?>"
-                                        data-harga="<?= $menu['harga']; ?>"
-                                    >+</button>
+                                    <div class="menu-quantity">
+
+                                        <button
+                                            type="button"
+                                            class="btn-minus"
+                                            data-id="<?= $menu['id']; ?>"
+                                        >-</button>
+
+                                        <span id="jumlah-<?= $menu['id']; ?>">0</span>
+
+                                        <button
+                                            type="button"
+                                            class="btn-plus"
+                                            data-id="<?= $menu['id']; ?>"
+                                            data-nama="<?= htmlspecialchars($menu['nama_menu'], ENT_QUOTES); ?>"
+                                            data-harga="<?= $menu['harga']; ?>"
+                                        >+</button>
+
+                                    </div>
 
                                 </div>
 
+                            <?php endforeach; ?>
+
+                        <?php else: ?>
+
+                            <div class="menu-empty">
+                                Belum ada menu aktif yang memiliki resep.
                             </div>
 
-                        <?php endforeach; ?>
+                        <?php endif; ?>
 
-                    <?php else: ?>
+                    </div>
 
-                        <div class="menu-empty">
-                            Belum ada menu aktif yang memiliki resep.
-                        </div>
+                    <!-- MEJA DAN PEMBAYARAN -->
+                    <div class="kasir-order-options">
 
-                    <?php endif; ?>
+                        <div class="option-group">
 
-                </div>
+                            <label for="pilihMeja">Pilih Meja</label>
 
-                <!-- PILIH MEJA DAN PEMBAYARAN -->
-                <div class="kasir-order-options">
+                            <select id="pilihMeja" name="nomor_meja">
 
-                    <div class="option-group">
+                                <?php for ($i = 1; $i <= 10; $i++): ?>
 
-                        <label for="pilihMeja">Pilih Meja</label>
+                                    <option value="<?= $i; ?>">
+                                        Meja <?= sprintf('%02d', $i); ?>
+                                    </option>
 
-                        <select id="pilihMeja">
+                                <?php endfor; ?>
 
-                            <?php for ($i = 1; $i <= 10; $i++): ?>
-
-                                <option value="Meja <?= sprintf('%02d', $i); ?>">
-                                    Meja <?= sprintf('%02d', $i); ?>
+                                <option value="Bawa Pulang">
+                                    Bawa Pulang
                                 </option>
 
-                            <?php endfor; ?>
+                            </select>
 
-                            <option value="Bawa Pulang">
-                                Bawa Pulang
-                            </option>
+                        </div>
 
-                        </select>
+                        <div class="option-group">
 
-                    </div>
+                            <label>Metode Pembayaran</label>
 
-                    <div class="option-group">
+                            <div class="payment-options">
 
-                        <label>Metode Pembayaran</label>
+                                <button
+                                    type="button"
+                                    class="payment-btn active"
+                                    data-payment="Tunai"
+                                >
+                                    Cash
+                                </button>
 
-                        <div class="payment-options">
+                                <button
+                                    type="button"
+                                    class="payment-btn"
+                                    data-payment="QRIS"
+                                >
+                                    QRIS
+                                </button>
 
-                            <button
-                                type="button"
-                                class="payment-btn active"
-                                data-payment="Tunai"
+                            </div>
+
+                            <input
+                                type="hidden"
+                                name="metode_pembayaran"
+                                id="inputPembayaran"
+                                value="Tunai"
                             >
-                                Cash
-                            </button>
-
-                            <button
-                                type="button"
-                                class="payment-btn"
-                                data-payment="QRIS"
-                            >
-                                QRIS
-                            </button>
 
                         </div>
 
@@ -154,59 +377,65 @@ include '../includes/head.php';
 
                 </div>
 
+                <!-- RINGKASAN -->
+                <div class="kasir-summary-card-dark">
+
+                    <h3>Ringkasan biaya</h3>
+
+                    <div id="ringkasanItem" class="ringkasan-item">
+                        <p>Belum ada menu dipilih.</p>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">Rp 0</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Biaya Layanan 5%</span>
+                        <strong id="layanan">Rp 0</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Pajak 10%</span>
+                        <strong id="pajak">Rp 0</strong>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <strong id="total">Rp 0</strong>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn-simpan-pesanan"
+                        id="btnSimpan"
+                        disabled
+                    >
+                        Simpan Pesanan
+                    </button>
+
+                    <a href="index.php" class="btn-batal-pesanan">
+                        Batal
+                    </a>
+
+                    <small class="save-note">
+                        Pilih menu terlebih dahulu untuk menyimpan pesanan.
+                    </small>
+
+                </div>
+
+            </section>
+
+        </form>
+
+        <?php if ($error_message): ?>
+            <div class="supplier-alert error">
+                <?= htmlspecialchars($error_message); ?>
             </div>
-
-            <!-- RINGKASAN BIAYA -->
-            <div class="kasir-summary-card-dark">
-
-                <h3>Ringkasan biaya</h3>
-
-                <div id="ringkasanItem" class="ringkasan-item">
-                    <p>Belum ada menu dipilih.</p>
-                </div>
-
-                <div class="summary-line">
-                    <span>Subtotal</span>
-                    <strong id="subtotal">Rp 0</strong>
-                </div>
-
-                <div class="summary-line">
-                    <span>Biaya Layanan 5%</span>
-                    <strong id="layanan">Rp 0</strong>
-                </div>
-
-                <div class="summary-line">
-                    <span>Pajak 10%</span>
-                    <strong id="pajak">Rp 0</strong>
-                </div>
-
-                <div class="summary-divider"></div>
-
-                <div class="summary-total">
-                    <span>Total</span>
-                    <strong id="total">Rp 0</strong>
-                </div>
-
-                <button
-                    type="button"
-                    class="btn-simpan-pesanan"
-                    disabled
-                >
-                    Simpan Pesanan
-                </button>
-
-                <a href="index.php" class="btn-batal-pesanan">
-                    Batal
-                </a>
-
-                <small class="save-note">
-                    Penyimpanan akan diaktifkan setelah proses pesanan
-                    disambungkan ke database.
-                </small>
-
-            </div>
-
-        </section>
+        <?php endif; ?>
 
     </main>
 
@@ -220,7 +449,19 @@ function formatRupiah(angka) {
     return "Rp " + Math.round(angka).toLocaleString("id-ID");
 }
 
-// Tambah jumlah menu
+function escapeHTML(teks) {
+    return String(teks).replace(/[&<>"']/g, function(karakter) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+        }[karakter];
+    });
+}
+
+/* TAMBAH MENU */
 document.querySelectorAll(".btn-plus").forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -237,15 +478,15 @@ document.querySelectorAll(".btn-plus").forEach(function(button) {
             };
         }
 
-        keranjang[id].jumlah++;
+        if (keranjang[id].jumlah < 99) {
+            keranjang[id].jumlah++;
+        }
 
         perbaruiPesanan();
-
     });
-
 });
 
-// Kurangi jumlah menu
+/* KURANGI MENU */
 document.querySelectorAll(".btn-minus").forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -259,16 +500,13 @@ document.querySelectorAll(".btn-minus").forEach(function(button) {
             if (keranjang[id].jumlah === 0) {
                 delete keranjang[id];
             }
-
         }
 
         perbaruiPesanan();
-
     });
-
 });
 
-// Pilih pembayaran
+/* PILIH PEMBAYARAN */
 document.querySelectorAll(".payment-btn").forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -281,11 +519,12 @@ document.querySelectorAll(".payment-btn").forEach(function(button) {
 
         metodePembayaran = this.dataset.payment;
 
+        document.getElementById("inputPembayaran").value =
+            metodePembayaran;
     });
-
 });
 
-// Hitung biaya
+/* HITUNG PESANAN */
 function perbaruiPesanan() {
 
     let subtotal = 0;
@@ -302,16 +541,14 @@ function perbaruiPesanan() {
 
         html += `
             <div class="ringkasan-row">
-                <span>${item.nama} x ${item.jumlah}</span>
+                <span>${escapeHTML(item.nama)} x ${item.jumlah}</span>
                 <strong>
                     ${formatRupiah(item.harga * item.jumlah)}
                 </strong>
             </div>
         `;
-
     }
 
-    // Reset jumlah menu yang sudah tidak dipilih
     document.querySelectorAll(".btn-plus").forEach(function(button) {
 
         const id = button.dataset.id;
@@ -319,7 +556,6 @@ function perbaruiPesanan() {
         if (!keranjang[id]) {
             document.getElementById("jumlah-" + id).textContent = 0;
         }
-
     });
 
     if (html === "") {
@@ -344,7 +580,29 @@ function perbaruiPesanan() {
     document.getElementById("total").textContent =
         formatRupiah(total);
 
+    /* KIRIM KERANJANG KE PHP */
+    const dataKeranjang = {};
+
+    for (const id in keranjang) {
+        dataKeranjang[id] = keranjang[id].jumlah;
+    }
+
+    document.getElementById("inputKeranjang").value =
+        JSON.stringify(dataKeranjang);
+
+    /* AKTIFKAN TOMBOL */
+    document.getElementById("btnSimpan").disabled =
+        Object.keys(keranjang).length === 0;
 }
+
+/* CEGAH KIRIM PESANAN KOSONG */
+document.getElementById("formPesanan").addEventListener("submit", function(e) {
+
+    if (Object.keys(keranjang).length === 0) {
+        e.preventDefault();
+        alert("Pilih minimal satu menu terlebih dahulu.");
+    }
+});
 </script>
 
 <?php include '../includes/footer.php'; ?>

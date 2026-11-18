@@ -3699,3 +3699,296 @@ textarea {
         flex-wrap: wrap;
     }
 }
+
+/* =====================================
+   DAFTAR PESANAN KASIR
+===================================== */
+
+.kasir-main {
+    flex: 1;
+    min-width: 0;
+    width: 0;
+    overflow-x: hidden;
+}
+
+.kasir-order-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.kasir-search {
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 24px;
+}
+
+.kasir-search label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.kasir-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    border: 1px solid #dfcbb8;
+    border-radius: 8px;
+    outline: none;
+}
+
+.kasir-search input:focus {
+    border-color: #ed7b2f;
+}
+
+/* PEMBUNGKUS TABEL */
+.kasir-order-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: #fff;
+    border-radius: 10px;
+}
+
+/* TABEL */
+.kasir-order-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background: #fff;
+}
+
+/* LEBAR KOLOM */
+.kasir-order-table th:nth-child(1) { width: 13%; }
+.kasir-order-table th:nth-child(2) { width: 17%; }
+.kasir-order-table th:nth-child(3) { width: 13%; }
+.kasir-order-table th:nth-child(4) { width: 15%; }
+.kasir-order-table th:nth-child(5) { width: 14%; }
+.kasir-order-table th:nth-child(6) { width: 13%; }
+.kasir-order-table th:nth-child(7) { width: 15%; }
+
+/* HEADER DAN ISI */
+.kasir-order-table th,
+.kasir-order-table td {
+    padding: 15px 10px;
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: break-word;
+    border: none;
+    border-bottom: 1px solid #eee2d6;
+}
+
+.kasir-order-table th {
+    background: #fff2e5;
+    color: #492b1c;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.kasir-order-table td {
+    color: #51382b;
+    font-size: 13px;
+}
+
+.kasir-order-table tbody tr:hover {
+    background: #fffaf5;
+}
+
+/* KOLOM AKSI */
+.kasir-order-table td:last-child {
+    white-space: nowrap;
+}
+
+.kasir-order-table td:last-child a,
+.kasir-order-table td:last-child button {
+    display: inline-block;
+    margin: 2px;
+}
+
+/* TAMPILAN LAYAR KECIL */
+@media (max-width: 900px) {
+    .kasir-order-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .kasir-order-table {
+        min-width: 850px;
+    }
+}
+
+
+/* =================================
+   DAFTAR PESANAN KASIR
+================================= */
+
+.kasir-orders-page {
+    min-width: 0;
+    width: 100%;
+}
+
+.kasir-orders-page .kasir-order-content {
+    padding: 28px 32px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.orders-search {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 305px;
+    max-width: 100%;
+    margin-bottom: 26px;
+}
+
+.orders-search label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #432719;
+}
+
+.orders-search input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #e5d6c5;
+    border-radius: 6px;
+    background: #fff;
+    box-sizing: border-box;
+    outline: none;
+    font: inherit;
+}
+
+.orders-search input:focus {
+    border-color: #ed7b2c;
+}
+
+.orders-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    min-width: 900px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    font-size: 13px;
+}
+
+.orders-table th {
+    background: #fff3e6;
+    color: #432719;
+    font-weight: 600;
+    text-align: center;
+    padding: 14px 10px;
+    white-space: nowrap;
+}
+
+.orders-table th:first-child {
+    border-radius: 6px 0 0 6px;
+}
+
+.orders-table th:last-child {
+    border-radius: 0 6px 6px 0;
+}
+
+.orders-table th:nth-child(1) { width: 18%; }
+.orders-table th:nth-child(2) { width: 16%; }
+.orders-table th:nth-child(3) { width: 12%; }
+.orders-table th:nth-child(4) { width: 14%; }
+.orders-table th:nth-child(5) { width: 13%; }
+.orders-table th:nth-child(6) { width: 12%; }
+.orders-table th:nth-child(7) { width: 15%; }
+
+.orders-table td {
+    background: #fff;
+    padding: 14px 10px;
+    text-align: center;
+    color: #432719;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.orders-table tbody tr:hover td {
+    background: #fffaf5;
+}
+
+.order-number {
+    font-weight: 600;
+}
+
+.order-total {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.order-status {
+    font-weight: 600;
+}
+
+.status-baru {
+    color: #ed702c;
+}
+
+.status-diproses {
+    color: #329b83;
+}
+
+.status-selesai {
+    color: #999;
+}
+
+.status-dibatalkan {
+    color: #c64b42;
+}
+
+.order-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.order-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.action-link {
+    border: none;
+    padding: 0;
+    background: transparent;
+    color: #ed702c;
+    font: inherit;
+    cursor: pointer;
+}
+
+.action-link:hover {
+    color: #b94d19;
+    text-decoration: underline;
+}
+
+.action-disabled {
+    color: #999;
+}
+
+.empty-orders {
+    padding: 28px !important;
+    color: #999 !important;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .kasir-orders-page .kasir-order-content {
+        padding: 20px 14px;
+    }
+}
