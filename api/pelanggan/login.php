@@ -58,7 +58,7 @@ $pelanggan = mysqli_fetch_assoc($result);
 
 mysqli_stmt_close($stmt);
 
-// Cek akun dan cocokkan password dengan hash di database
+// Cocokkan password dengan hash yang tersimpan
 if (!$pelanggan || !password_verify($password, $pelanggan['password'])) {
     http_response_code(401);
     echo json_encode([
@@ -68,12 +68,46 @@ if (!$pelanggan || !password_verify($password, $pelanggan['password'])) {
     exit;
 }
 
-// Kirim data pelanggan yang berhasil login
+// Buat token acak sebagai tanda bahwa pelanggan sudah login
+$token = bin2hex(random_bytes(32));
+
+// Simpan token ke akun pelanggan yang berhasil login
+$stmt = mysqli_prepare(
+    $conn,
+    "UPDATE pelanggan SET token = ? WHERE id = ?"
+);
+
+if (!$stmt) {
+    http_response_code(500);
+    echo json_encode([
+        "success" => false,
+        "message" => "Gagal menyiapkan token."
+    ]);
+    exit;
+}
+
+mysqli_stmt_bind_param($stmt, "si", $token, $pelanggan['id']);
+
+if (!mysqli_stmt_execute($stmt)) {
+    mysqli_stmt_close($stmt);
+
+    http_response_code(500);
+    echo json_encode([
+        "success" => false,
+        "message" => "Gagal menyimpan token login."
+    ]);
+    exit;
+}
+
+mysqli_stmt_close($stmt);
+
+// Kirim token bersama data pelanggan ke aplikasi
 echo json_encode([
     "success" => true,
     "message" => "Login berhasil.",
+    "token" => $token,
     "pelanggan" => [
-        "id" => $pelanggan['id'],
+        "id" => (int) $pelanggan['id'],
         "nama" => $pelanggan['nama'],
         "nomor_hp" => $pelanggan['nomor_hp'],
         "wajib_ganti_password" => (int) $pelanggan['wajib_ganti_password']
