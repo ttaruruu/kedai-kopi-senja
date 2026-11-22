@@ -1,15 +1,24 @@
 
 <?php
 
-// Biar aplikasi mobile tahu kalau respons dari API ini berbentuk JSON
+// Izinkan Flutter Web mengakses API selama pengembangan
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+// Browser biasanya mengirim OPTIONS dulu sebelum POST
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+// Respons API berbentuk JSON
 header("Content-Type: application/json");
 
-// Ambil koneksi database dari folder config
+// Ambil koneksi database
 require_once "../../config/database.php";
 
-
-// Pendaftaran cuma boleh dilakukan lewat POST
-// Soalnya data pelanggan dikirim lewat request, bukan dari URL
+// Pendaftaran cuma boleh lewat POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode([
@@ -19,17 +28,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-
-// Ambil data JSON yang dikirim aplikasi mobile
+// Ambil data JSON dari aplikasi
 $data = json_decode(file_get_contents("php://input"), true);
 
-// Masukkan data ke variabel supaya lebih gampang dipakai
+// Masukkan data ke variabel
 $nama = trim($data['nama'] ?? '');
 $nomor_hp = trim($data['nomor_hp'] ?? '');
 $password = $data['password'] ?? '';
 
-
-// Cek dulu, siapa tahu ada data yang belum diisi
+// Cek data wajib
 if ($nama === '' || $nomor_hp === '' || $password === '') {
     http_response_code(400);
     echo json_encode([
@@ -39,8 +46,7 @@ if ($nama === '' || $nomor_hp === '' || $password === '') {
     exit;
 }
 
-
-// Nomor HP harus angka dan minimal 10 digit
+// Nomor HP harus 10–20 digit angka
 if (!preg_match('/^[0-9]{10,20}$/', $nomor_hp)) {
     http_response_code(400);
     echo json_encode([
@@ -50,8 +56,7 @@ if (!preg_match('/^[0-9]{10,20}$/', $nomor_hp)) {
     exit;
 }
 
-
-// Sesuai aturan modul, password minimal 8 karakter
+// Password minimal 8 karakter
 if (strlen($password) < 8) {
     http_response_code(400);
     echo json_encode([
@@ -61,8 +66,7 @@ if (strlen($password) < 8) {
     exit;
 }
 
-
-// Cek apakah nomor HP sudah pernah dipakai akun lain
+// Cek apakah nomor HP sudah terdaftar
 $stmt = mysqli_prepare(
     $conn,
     "SELECT id FROM pelanggan WHERE nomor_hp = ?"
@@ -81,26 +85,23 @@ mysqli_stmt_bind_param($stmt, "s", $nomor_hp);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 
-
-// Kalau nomor HP sudah ada, pendaftaran dihentikan
+// Kalau nomor sudah dipakai, hentikan pendaftaran
 if (mysqli_num_rows($result) > 0) {
     http_response_code(409);
     echo json_encode([
         "success" => false,
         "message" => "Nomor HP sudah terdaftar."
     ]);
+    mysqli_stmt_close($stmt);
     exit;
 }
 
 mysqli_stmt_close($stmt);
 
-
-// Password jangan disimpan dalam bentuk asli
-// password_hash() mengubahnya jadi hash supaya lebih aman
+// Simpan password dalam bentuk hash
 $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
-
-// Simpan data pelanggan baru ke database
+// Masukkan pelanggan baru ke database
 $stmt = mysqli_prepare(
     $conn,
     "INSERT INTO pelanggan (nama, nomor_hp, password)
@@ -124,8 +125,7 @@ mysqli_stmt_bind_param(
     $password_hash
 );
 
-
-// Kirim hasil pendaftaran ke aplikasi mobile
+// Kirim hasil pendaftaran ke aplikasi
 if (mysqli_stmt_execute($stmt)) {
     echo json_encode([
         "success" => true,

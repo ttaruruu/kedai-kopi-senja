@@ -1,17 +1,25 @@
 
 <?php
 
-// Biar aplikasi menerima jawaban dalam bentuk JSON
+// Izinkan Flutter Web mengakses API selama pengembangan
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+// Layani pemeriksaan awal dari browser
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+// Respons API berbentuk JSON
 header("Content-Type: application/json");
 
-// Ambil koneksi database
+// Ambil koneksi database dan fungsi pengecekan token
 require_once "../../config/database.php";
-
-// Ambil fungsi pengecekan token
 require_once "auth.php";
 
-
-// Logout hanya menerima request POST
+// Logout hanya menerima POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode([
@@ -21,12 +29,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-
-// Pastikan token benar-benar milik pelanggan yang login
+// Pastikan token benar-benar milik pelanggan
 $pelanggan = cekTokenPelanggan($conn);
 
-
-// Hapus token supaya sesi login sebelumnya tidak bisa dipakai lagi
+// Hapus token agar sesi sebelumnya tidak bisa digunakan lagi
 $stmt = mysqli_prepare(
     $conn,
     "UPDATE pelanggan SET token = NULL WHERE id = ?"
@@ -42,7 +48,6 @@ if (!$stmt) {
 }
 
 mysqli_stmt_bind_param($stmt, "i", $pelanggan['id']);
-
 
 // Kirim hasil logout ke aplikasi
 if (mysqli_stmt_execute($stmt)) {

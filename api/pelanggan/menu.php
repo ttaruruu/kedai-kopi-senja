@@ -1,15 +1,24 @@
 
 <?php
 
-// Biar aplikasi mobile menerima jawaban dalam bentuk JSON
+// Izinkan Flutter Web mengakses API selama pengembangan
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: GET, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+// Layani pemeriksaan awal dari browser
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+// Respons API berbentuk JSON
 header("Content-Type: application/json");
 
 // Ambil koneksi database
 require_once "../../config/database.php";
 
-
-// Daftar menu cukup diambil lewat GET
-// Karena aplikasi hanya perlu membaca data, bukan mengubahnya
+// Daftar menu hanya boleh diambil lewat GET
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     http_response_code(405);
     echo json_encode([
@@ -19,8 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     exit;
 }
 
-
-// Ambil menu yang masih aktif untuk ditampilkan ke pelanggan
+// Ambil menu yang masih aktif
 $query = "
     SELECT id, nama_menu, kategori, deskripsi, harga
     FROM menu
@@ -30,8 +38,7 @@ $query = "
 
 $result = mysqli_query($conn, $query);
 
-
-// Kalau query gagal, kasih tahu aplikasi
+// Cek apakah query berhasil
 if (!$result) {
     http_response_code(500);
     echo json_encode([
@@ -41,8 +48,7 @@ if (!$result) {
     exit;
 }
 
-
-// Masukkan semua menu ke dalam array
+// Masukkan semua menu ke array
 $daftar_menu = [];
 
 while ($menu = mysqli_fetch_assoc($result)) {
@@ -55,8 +61,7 @@ while ($menu = mysqli_fetch_assoc($result)) {
     ];
 }
 
-
-// Kirim daftar menu ke aplikasi mobile
+// Kirim daftar menu ke aplikasi
 echo json_encode([
     "success" => true,
     "message" => "Daftar menu berhasil diambil.",

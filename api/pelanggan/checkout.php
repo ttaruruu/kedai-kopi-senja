@@ -1,13 +1,23 @@
 
 <?php
 
-// Biar aplikasi menerima jawaban dalam bentuk JSON
+// Izinkan Flutter Web mengakses API selama pengembangan
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+// Layani pemeriksaan awal dari browser
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+// Respons API berbentuk JSON
 header("Content-Type: application/json");
 
 // Ambil koneksi database dan pengecekan login
 require_once "../../config/database.php";
 require_once "auth.php";
-
 
 // Checkout hanya menerima request POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

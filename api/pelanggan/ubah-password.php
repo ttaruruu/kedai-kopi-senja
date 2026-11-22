@@ -1,15 +1,23 @@
 
 <?php
 
-// Biar aplikasi menerima jawaban dalam bentuk JSON
-header("Content-Type: application/json");
+// Izinkan Flutter Web mengakses API selama pengembangan
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
 
-// Ambil koneksi database
+// Layani pemeriksaan awal dari browser
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+// Respons API berbentuk JSON
+header("Content-Type: application/json; charset=UTF-8");
+
+// Ambil koneksi database dan fungsi pengecekan token
 require_once "../../config/database.php";
-
-// Ambil fungsi untuk memeriksa token pelanggan
 require_once "auth.php";
-
 
 // Ubah password hanya boleh lewat POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -21,7 +29,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-
 // Pastikan pelanggan sudah login
 $pelanggan = cekTokenPelanggan($conn);
 
@@ -30,7 +37,6 @@ $data = json_decode(file_get_contents("php://input"), true);
 
 $password_lama = $data['password_lama'] ?? '';
 $password_baru = $data['password_baru'] ?? '';
-
 
 // Kedua password wajib diisi
 if ($password_lama === '' || $password_baru === '') {
@@ -42,7 +48,6 @@ if ($password_lama === '' || $password_baru === '') {
     exit;
 }
 
-
 // Password baru minimal 8 karakter
 if (strlen($password_baru) < 8) {
     http_response_code(400);
@@ -52,7 +57,6 @@ if (strlen($password_baru) < 8) {
     ]);
     exit;
 }
-
 
 // Ambil password lama yang tersimpan di database
 $stmt = mysqli_prepare(
@@ -77,7 +81,6 @@ $data_akun = mysqli_fetch_assoc($result);
 
 mysqli_stmt_close($stmt);
 
-
 // Pastikan password lama yang dimasukkan benar
 if (!$data_akun || !password_verify($password_lama, $data_akun['password'])) {
     http_response_code(401);
@@ -88,10 +91,8 @@ if (!$data_akun || !password_verify($password_lama, $data_akun['password'])) {
     exit;
 }
 
-
 // Ubah password baru menjadi hash sebelum disimpan
 $password_hash = password_hash($password_baru, PASSWORD_DEFAULT);
-
 
 // Simpan password baru dan tandai bahwa pelanggan tidak wajib mengganti lagi
 $stmt = mysqli_prepare(
@@ -117,7 +118,6 @@ mysqli_stmt_bind_param(
     $pelanggan['id']
 );
 
-
 // Kirim hasil perubahan ke aplikasi
 if (mysqli_stmt_execute($stmt)) {
     echo json_encode([
@@ -133,3 +133,5 @@ if (mysqli_stmt_execute($stmt)) {
 }
 
 mysqli_stmt_close($stmt);
+
+?>

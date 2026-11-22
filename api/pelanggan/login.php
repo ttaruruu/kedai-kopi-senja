@@ -1,13 +1,24 @@
 
 <?php
 
-// Biar aplikasi menerima jawaban dalam bentuk JSON
+// Izinkan Flutter Web mengakses API selama pengembangan
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+// Layani pemeriksaan awal dari browser
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
+// Respons API berbentuk JSON
 header("Content-Type: application/json");
 
 // Ambil koneksi database
 require_once "../../config/database.php";
 
-// Login hanya menerima data lewat POST
+// Login hanya menerima POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode([
@@ -17,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Baca data yang dikirim aplikasi
+// Baca data JSON dari aplikasi
 $data = json_decode(file_get_contents("php://input"), true);
 
 $nomor_hp = trim($data['nomor_hp'] ?? '');
@@ -58,7 +69,7 @@ $pelanggan = mysqli_fetch_assoc($result);
 
 mysqli_stmt_close($stmt);
 
-// Cocokkan password dengan hash yang tersimpan
+// Cocokkan password dengan hash di database
 if (!$pelanggan || !password_verify($password, $pelanggan['password'])) {
     http_response_code(401);
     echo json_encode([
@@ -68,10 +79,10 @@ if (!$pelanggan || !password_verify($password, $pelanggan['password'])) {
     exit;
 }
 
-// Buat token acak sebagai tanda bahwa pelanggan sudah login
+// Buat token acak untuk sesi login
 $token = bin2hex(random_bytes(32));
 
-// Simpan token ke akun pelanggan yang berhasil login
+// Simpan token ke akun pelanggan
 $stmt = mysqli_prepare(
     $conn,
     "UPDATE pelanggan SET token = ? WHERE id = ?"
@@ -101,7 +112,7 @@ if (!mysqli_stmt_execute($stmt)) {
 
 mysqli_stmt_close($stmt);
 
-// Kirim token bersama data pelanggan ke aplikasi
+// Kirim token dan data pelanggan ke aplikasi
 echo json_encode([
     "success" => true,
     "message" => "Login berhasil.",

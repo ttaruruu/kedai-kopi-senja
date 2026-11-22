@@ -1,18 +1,22 @@
 
 <?php
 
-// File ini dipakai oleh API lain untuk mengecek login pelanggan
+// File ini dipakai API lain untuk mengecek login pelanggan
 
 function cekTokenPelanggan($conn)
 {
-    // Aplikasi mengirim token lewat header Authorization
-    $headers = getallheaders();
+    // Ambil header yang dikirim aplikasi
+    $headers = function_exists('getallheaders')
+        ? getallheaders()
+        : [];
 
+    // Ambil token dari header Authorization
     $authorization = $headers['Authorization']
         ?? $headers['authorization']
+        ?? $_SERVER['HTTP_AUTHORIZATION']
         ?? '';
 
-    // Pastikan format header-nya Bearer token
+    // Pastikan formatnya Bearer token
     if (!preg_match('/^Bearer\s+(.+)$/i', $authorization, $cocok)) {
         http_response_code(401);
         echo json_encode([
@@ -24,7 +28,7 @@ function cekTokenPelanggan($conn)
 
     $token = trim($cocok[1]);
 
-    // Cari pelanggan yang memiliki token tersebut
+    // Cari pelanggan berdasarkan token
     $stmt = mysqli_prepare(
         $conn,
         "SELECT id, nama, nomor_hp, wajib_ganti_password
@@ -50,7 +54,7 @@ function cekTokenPelanggan($conn)
 
     mysqli_stmt_close($stmt);
 
-    // Kalau token tidak cocok dengan akun mana pun, akses ditolak
+    // Tolak akses kalau token tidak cocok
     if (!$pelanggan) {
         http_response_code(401);
         echo json_encode([
@@ -60,6 +64,6 @@ function cekTokenPelanggan($conn)
         exit;
     }
 
-    // Kembalikan data pelanggan agar bisa dipakai API lain
+    // Kembalikan data pelanggan untuk dipakai API lain
     return $pelanggan;
 }
