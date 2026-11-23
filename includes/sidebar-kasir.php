@@ -1,4 +1,3 @@
-
 <aside class="kasir-sidebar">
 
     <div class="kasir-brand">

@@ -1,4 +1,3 @@
-
 <?php
 
 // File ini dipakai API lain untuk mengecek login pelanggan

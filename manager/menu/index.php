@@ -1,17 +1,17 @@
-
 <?php
 session_start();
-include '../config/database.php';
+require_once '../../config/database.php';
 
+// Pastikan hanya manajer yang bisa membuka halaman ini
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
 $page_title = "Data Menu";
 $active_page = "menu";
 
-// AMBIL DATA MENU DAN KATEGORI
+// Ambil data menu beserta nama kategorinya
 $query = mysqli_query($conn, "
     SELECT
         menu.*,
@@ -24,26 +24,27 @@ $query = mysqli_query($conn, "
 
 ?>
 
-<?php include '../includes/head.php'; ?>
+<?php include '../../includes/head.php'; ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="main-content">
 
         <div class="page-header">
-                <h1>Data Menu</h1>
-                <span class="role-badge">Manajer</span>
+            <h1>Data Menu</h1>
+            <span class="role-badge">Manajer</span>
         </div>
 
         <div class="content-card">
 
             <div class="table-header">
                 <h2>Daftar Menu</h2>
+
                 <a href="tambah.php" class="btn-primary">
-                + Tambah Menu
-            </a>
+                    + Tambah Menu
+                </a>
             </div>
 
             <table>
@@ -131,4 +132,4 @@ $query = mysqli_query($conn, "
 
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -23,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // AKSI PROSES PESANAN
     if ($id > 0 && $aksi === 'proses') {
 
+        // Mulai transaksi supaya perubahan stok dan status bisa dibatalkan bersama
         mysqli_begin_transaction($conn);
 
         try {
@@ -177,6 +177,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // AKSI SELESAI ATAU BATALKAN
     elseif ($id > 0 && ($aksi === 'batalkan' || $aksi === 'selesai')) {
 
+        // Tentukan status tujuan dan status awal yang diperbolehkan
         if ($aksi === 'batalkan') {
             $status_baru = 'Dibatalkan';
             $status_lama = 'Baru';
@@ -211,6 +212,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // AMBIL DATA PESANAN
+
+// Ambil seluruh pesanan dan urutkan dari yang paling baru
 $query = mysqli_query(
     $conn,
     "SELECT

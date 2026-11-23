@@ -1,24 +1,26 @@
-
 <?php
 session_start();
 
+// Pastikan yang masuk sudah login sebagai Manajer.
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
-require_once '../config/database.php';
+require_once '../../config/database.php';
 
 $page_title = "Laporan - Kedai Kopi Senja";
 $active_page = "laporan";
 
 // FORMAT RUPIAH
+
 function rupiah($angka)
 {
     return 'Rp ' . number_format((float)$angka, 0, ',', '.');
 }
 
 // FILTER PERIODE
+
 $periode = $_GET['periode'] ?? 'bulan';
 
 switch ($periode) {
@@ -51,10 +53,7 @@ switch ($periode) {
 $mulai = $tanggalMulai . ' 00:00:00';
 $akhir = $tanggalAkhir . ' 23:59:59';
 
-
-// ==========================================
 // 1. RINGKASAN PENJUALAN
-// ==========================================
 
 $stmt = $conn->prepare("
     SELECT
@@ -72,10 +71,7 @@ $stmt->execute();
 $ringkasan = $stmt->get_result()->fetch_assoc();
 $stmt->close();
 
-
-// ==========================================
 // 2. TOTAL MENU TERJUAL
-// ==========================================
 
 $stmt = $conn->prepare("
     SELECT COALESCE(SUM(dp.jumlah), 0) AS total_menu
@@ -91,10 +87,7 @@ $stmt->execute();
 $totalMenu = $stmt->get_result()->fetch_assoc()['total_menu'];
 $stmt->close();
 
-
-// ==========================================
 // 3. PENJUALAN PER MENU
-// ==========================================
 
 $stmt = $conn->prepare("
     SELECT
@@ -122,15 +115,13 @@ while ($row = $hasilMenu->fetch_assoc()) {
 
 $stmt->close();
 
-
-// ==========================================
 // 4. HITUNG HPP DAN MARGIN
-// ==========================================
 
 foreach ($daftarMenu as &$menu) {
 
     $menuId = $menu['menu_id'];
 
+    // Hitung perkiraan HPP dari bahan yang dipakai dalam resep.
     $stmtHpp = $conn->prepare("
         SELECT COALESCE(
             SUM(r.jumlah * b.harga_per_satuan), 0
@@ -157,10 +148,7 @@ foreach ($daftarMenu as &$menu) {
 
 unset($menu);
 
-
-// ==========================================
 // 5. GRAFIK PENJUALAN
-// ==========================================
 
 $stmt = $conn->prepare("
     SELECT
@@ -194,10 +182,7 @@ foreach ($dataGrafik as $data) {
     );
 }
 
-
-// ==========================================
 // 6. RIWAYAT PENJUALAN
-// ==========================================
 
 $stmt = $conn->prepare("
     SELECT
@@ -216,10 +201,7 @@ $stmt->execute();
 
 $riwayat = $stmt->get_result();
 
-
-// ==========================================
 // 7. BAHAN MENIPIS
-// ==========================================
 
 $bahanMenipis = $conn->query("
     SELECT
@@ -232,26 +214,21 @@ $bahanMenipis = $conn->query("
     ORDER BY stok ASC
 ");
 
-
-// ==========================================
 // 8. TAMPILAN
-// ==========================================
 
-include '../includes/head.php';
+include '../../includes/head.php';
 ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="dashboard-content">
 
-        <!-- HEADER -->
         <header class="dashboard-header">
             <h1>Laporan Penjualan</h1>
             <span class="role-badge">Manajer</span>
         </header>
-
 
         <!-- FILTER PERIODE -->
         <section class="report-filter">
@@ -286,7 +263,6 @@ include '../includes/head.php';
 
         </section>
 
-
         <!-- RINGKASAN -->
         <section class="report-summary">
 
@@ -316,11 +292,9 @@ include '../includes/head.php';
 
         </section>
 
-
         <!-- GRAFIK DAN MENU TERLARIS -->
         <section class="report-grid">
 
-            <!-- GRAFIK -->
             <div class="content-card report-chart">
 
                 <div class="report-title">
@@ -371,7 +345,6 @@ include '../includes/head.php';
                 </div>
 
             </div>
-
 
             <!-- MENU TERLARIS -->
             <div class="content-card report-best">
@@ -424,7 +397,6 @@ include '../includes/head.php';
             </div>
 
         </section>
-
 
         <!-- ANALISIS PENJUALAN MENU -->
         <section class="content-card report-history">
@@ -501,7 +473,6 @@ include '../includes/head.php';
 
         </section>
 
-
         <!-- BAHAN MENIPIS -->
         <section class="content-card report-history">
 
@@ -540,12 +511,12 @@ include '../includes/head.php';
 
                                     <td>
                                         <?= number_format($bahan['stok'], 2, ',', '.') ?>
-                                        <?= $bahan['satuan_dasar'] ?>
+                                        <?= htmlspecialchars($bahan['satuan_dasar']) ?>
                                     </td>
 
                                     <td>
                                         <?= number_format($bahan['batas_minimum'], 2, ',', '.') ?>
-                                        <?= $bahan['satuan_dasar'] ?>
+                                        <?= htmlspecialchars($bahan['satuan_dasar']) ?>
                                     </td>
 
                                     <td>Perlu restok</td>
@@ -569,7 +540,6 @@ include '../includes/head.php';
             </div>
 
         </section>
-
 
         <!-- RIWAYAT PENJUALAN -->
         <section class="content-card report-history">
@@ -650,4 +620,4 @@ include '../includes/head.php';
 
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

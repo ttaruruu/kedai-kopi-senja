@@ -1,8 +1,8 @@
-
 <?php
 session_start();
 include '../config/database.php';
 
+// Pastikan hanya kasir yang bisa membuat pesanan
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Kasir') {
     header("Location: ../login.php");
     exit;
@@ -13,6 +13,7 @@ $active_page = "buat-pesanan";
 
 $error_message = '';
 
+// Buat token untuk memastikan form benar-benar dikirim dari halaman ini
 if (empty($_SESSION['csrf_pesanan'])) {
     $_SESSION['csrf_pesanan'] = bin2hex(random_bytes(32));
 }
@@ -25,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
 
+        // Periksa token supaya form tidak dikirim dari sumber yang tidak dikenal
         if (
             !isset($_POST['csrf_token']) ||
             !hash_equals($_SESSION['csrf_pesanan'], $_POST['csrf_token'])
@@ -35,32 +37,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $nomor_meja_input = $_POST['nomor_meja'] ?? '';
         $metode_pembayaran = $_POST['metode_pembayaran'] ?? '';
 
+        // Bawa pulang menggunakan nomor meja 0
         if ($nomor_meja_input === 'Bawa Pulang') {
             $nomor_meja = 0;
         } else {
             $nomor_meja = filter_var($nomor_meja_input, FILTER_VALIDATE_INT);
 
+            // Pastikan nomor meja berada di antara 1 sampai 10
             if ($nomor_meja === false || $nomor_meja < 1 || $nomor_meja > 10) {
                 throw new Exception("Nomor meja tidak valid.");
             }
         }
 
+        // Batasi pilihan pembayaran yang boleh digunakan
         if (!in_array($metode_pembayaran, ['Tunai', 'QRIS'], true)) {
             throw new Exception("Metode pembayaran tidak valid.");
         }
 
+        // Ambil data keranjang yang dikirim dari JavaScript
         $keranjang_post = json_decode($_POST['keranjang'] ?? '', true);
 
         if (!is_array($keranjang_post) || empty($keranjang_post)) {
             throw new Exception("Pilih minimal satu menu terlebih dahulu.");
         }
 
+        // Mulai transaksi supaya data pesanan tersimpan secara bersamaan
         $conn->begin_transaction();
 
         $daftar_pesanan = [];
         $subtotal = 0;
 
-        /* Ambil harga asli dari database */
+        // Ambil harga asli dari database, bukan dari browser
         $stmt_menu = mysqli_prepare($conn, "
             SELECT m.id, m.nama_menu, m.harga
             FROM menu m
@@ -78,6 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         foreach ($keranjang_post as $id => $jumlah) {
 
+            // Periksa ID menu dan jumlah yang dipesan
             $menu_id = filter_var($id, FILTER_VALIDATE_INT);
             $jumlah = filter_var($jumlah, FILTER_VALIDATE_INT);
 
@@ -97,15 +105,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $hasil_menu = mysqli_stmt_get_result($stmt_menu);
             $menu = mysqli_fetch_assoc($hasil_menu);
 
+            // Pastikan menu masih aktif dan sudah memiliki resep
             if (!$menu) {
                 throw new Exception("Ada menu yang tidak aktif atau belum memiliki resep.");
             }
 
+            // Hitung subtotal berdasarkan harga dari database
             $harga = (float) $menu['harga'];
             $total_item = $harga * $jumlah;
 
             $subtotal += $total_item;
 
+            // Masukkan menu yang valid ke daftar pesanan
             $daftar_pesanan[] = [
                 'id' => (int) $menu['id'],
                 'nama' => $menu['nama_menu'],
@@ -121,14 +132,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new Exception("Keranjang pesanan masih kosong.");
         }
 
-        /* Hitung biaya */
+        // Hitung biaya layanan 5% dan pajak 10%
         $biaya_layanan = $subtotal * 0.05;
         $pajak = ($subtotal + $biaya_layanan) * 0.10;
         $total = $subtotal + $biaya_layanan + $pajak;
 
-        /* Simpan data pesanan */
+        // Ambil ID kasir yang sedang login
         $kasir_id = (int) $_SESSION['id'];
 
+        // Simpan informasi utama pesanan ke database
         $stmt_pesanan = mysqli_prepare($conn, "
             INSERT INTO pesanan
             (nomor_meja, kasir_id, subtotal, biaya_layanan, pajak, total, metode_pembayaran)
@@ -155,10 +167,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             throw new Exception(mysqli_stmt_error($stmt_pesanan));
         }
 
+        // Ambil ID pesanan untuk menghubungkannya dengan detail
         $pesanan_id = mysqli_insert_id($conn);
         mysqli_stmt_close($stmt_pesanan);
 
-        /* Simpan detail pesanan */
+        // Siapkan query untuk menyimpan setiap menu yang dipesan
         $stmt_detail = mysqli_prepare($conn, "
             INSERT INTO detail_pesanan
             (pesanan_id, menu_id, nama_menu, harga, jumlah, subtotal)
@@ -177,6 +190,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $jumlah = $item['jumlah'];
             $subtotal_item = $item['subtotal'];
 
+            // Simpan rincian setiap menu ke pesanan yang sama
             mysqli_stmt_bind_param(
                 $stmt_detail,
                 "iisdid",
@@ -195,8 +209,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         mysqli_stmt_close($stmt_detail);
 
+        // Selesaikan transaksi kalau semua data berhasil disimpan
         $conn->commit();
 
+        // Token lama dihapus supaya dibuat ulang saat halaman dibuka lagi
         unset($_SESSION['csrf_pesanan']);
 
         header("Location: index.php?pesanan=berhasil");
@@ -204,6 +220,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     } catch (Throwable $e) {
 
+        // Batalkan seluruh perubahan kalau ada proses yang gagal
         $conn->rollback();
         $error_message = $e->getMessage();
     }
@@ -213,6 +230,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
    AMBIL MENU AKTIF YANG MEMILIKI RESEP
 ===================================== */
 
+// Tampilkan hanya menu aktif yang sudah mempunyai resep
 $query = mysqli_query($conn, "
     SELECT m.id, m.nama_menu, m.harga
     FROM menu m
@@ -226,6 +244,7 @@ $query = mysqli_query($conn, "
 
 $daftar_menu = [];
 
+// Simpan semua menu hasil query ke dalam array
 while ($menu = mysqli_fetch_assoc($query)) {
     $daftar_menu[] = $menu;
 }
@@ -246,12 +265,14 @@ include '../includes/head.php';
 
         <form method="POST" id="formPesanan">
 
+            <!-- Token ini ikut dikirim saat form disubmit -->
             <input
                 type="hidden"
                 name="csrf_token"
                 value="<?= htmlspecialchars($_SESSION['csrf_pesanan']); ?>"
             >
 
+            <!-- Keranjang JavaScript dikirim ke PHP lewat input ini -->
             <input
                 type="hidden"
                 name="keranjang"
@@ -364,6 +385,7 @@ include '../includes/head.php';
 
                             </div>
 
+                            <!-- Nilai pembayaran yang akan dikirim ke PHP -->
                             <input
                                 type="hidden"
                                 name="metode_pembayaran"
@@ -442,13 +464,16 @@ include '../includes/head.php';
 </div>
 
 <script>
+// Simpan menu yang dipilih sementara sebelum dikirim ke PHP
 const keranjang = {};
 let metodePembayaran = "Tunai";
 
+// Ubah angka menjadi format Rupiah
 function formatRupiah(angka) {
     return "Rp " + Math.round(angka).toLocaleString("id-ID");
 }
 
+// Amankan teks menu sebelum dimasukkan ke dalam HTML
 function escapeHTML(teks) {
     return String(teks).replace(/[&<>"']/g, function(karakter) {
         return {
@@ -462,6 +487,8 @@ function escapeHTML(teks) {
 }
 
 /* TAMBAH MENU */
+
+// Tambahkan jumlah menu saat tombol plus ditekan
 document.querySelectorAll(".btn-plus").forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -478,6 +505,7 @@ document.querySelectorAll(".btn-plus").forEach(function(button) {
             };
         }
 
+        // Batasi jumlah maksimal satu menu sebanyak 99
         if (keranjang[id].jumlah < 99) {
             keranjang[id].jumlah++;
         }
@@ -487,6 +515,8 @@ document.querySelectorAll(".btn-plus").forEach(function(button) {
 });
 
 /* KURANGI MENU */
+
+// Kurangi jumlah menu atau hapus dari keranjang jika sudah nol
 document.querySelectorAll(".btn-minus").forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -507,6 +537,8 @@ document.querySelectorAll(".btn-minus").forEach(function(button) {
 });
 
 /* PILIH PEMBAYARAN */
+
+// Ganti metode pembayaran dan tandai tombol yang sedang dipilih
 document.querySelectorAll(".payment-btn").forEach(function(button) {
 
     button.addEventListener("click", function() {
@@ -525,6 +557,8 @@ document.querySelectorAll(".payment-btn").forEach(function(button) {
 });
 
 /* HITUNG PESANAN */
+
+// Perbarui daftar menu, jumlah, dan seluruh perhitungan biaya
 function perbaruiPesanan() {
 
     let subtotal = 0;
@@ -549,6 +583,7 @@ function perbaruiPesanan() {
         `;
     }
 
+    // Tampilkan angka nol untuk menu yang tidak ada di keranjang
     document.querySelectorAll(".btn-plus").forEach(function(button) {
 
         const id = button.dataset.id;
@@ -562,6 +597,7 @@ function perbaruiPesanan() {
         html = "<p>Belum ada menu dipilih.</p>";
     }
 
+    // Hitung biaya layanan, pajak, dan total pembayaran
     const biayaLayanan = subtotal * 0.05;
     const pajak = (subtotal + biayaLayanan) * 0.10;
     const total = subtotal + biayaLayanan + pajak;
@@ -580,7 +616,7 @@ function perbaruiPesanan() {
     document.getElementById("total").textContent =
         formatRupiah(total);
 
-    /* KIRIM KERANJANG KE PHP */
+    // Siapkan data keranjang dalam format JSON untuk dikirim ke PHP
     const dataKeranjang = {};
 
     for (const id in keranjang) {
@@ -590,12 +626,14 @@ function perbaruiPesanan() {
     document.getElementById("inputKeranjang").value =
         JSON.stringify(dataKeranjang);
 
-    /* AKTIFKAN TOMBOL */
+    // Aktifkan tombol simpan hanya jika ada menu yang dipilih
     document.getElementById("btnSimpan").disabled =
         Object.keys(keranjang).length === 0;
 }
 
 /* CEGAH KIRIM PESANAN KOSONG */
+
+// Periksa lagi keranjang sebelum form dikirim
 document.getElementById("formPesanan").addEventListener("submit", function(e) {
 
     if (Object.keys(keranjang).length === 0) {

@@ -1,21 +1,23 @@
-
 <?php
 session_start();
-include 'config/database.php';
 
+// Ambil koneksi database dari folder utama.
+include '../config/database.php';
+
+// Cek login dan pastikan role yang masuk adalah Manajer.
 if (!isset($_SESSION['id'])) {
-    header("Location: login.php");
+    header("Location: ../login.php");
     exit;
 }
 
 if ($_SESSION['role'] != 'Manajer') {
-    header("Location: index.php");
+    header("Location: ../index.php");
     exit;
 }
 
 $page_title = "Dashboard Manajer - Kedai Kopi Senja";
 
-// FORMAT RUPIAH
+// Format angka jadi rupiah.
 function rupiah($angka) {
     return "Rp " . number_format($angka, 0, ',', '.');
 }
@@ -24,6 +26,8 @@ function rupiah($angka) {
 // RINGKASAN PENJUALAN BULAN INI
 // =====================================
 
+// Ambil total penjualan, jumlah pesanan, dan rata-rata transaksi
+// dari pesanan yang sudah selesai pada bulan ini.
 $query_ringkasan = mysqli_query($conn, "
     SELECT
         COALESCE(SUM(total), 0) AS total_penjualan,
@@ -41,11 +45,11 @@ $total_penjualan = $ringkasan['total_penjualan'];
 $jumlah_pesanan = $ringkasan['jumlah_pesanan'];
 $rata_rata = $ringkasan['rata_rata'];
 
-
 // =====================================
 // GRAFIK PENJUALAN 7 HARI TERAKHIR
 // =====================================
 
+// Jumlahkan penjualan setiap tanggal untuk ditampilkan di grafik.
 $query_grafik = mysqli_query($conn, "
     SELECT
         DATE(tanggal_pesanan) AS tanggal,
@@ -64,6 +68,7 @@ while ($row = mysqli_fetch_assoc($query_grafik)) {
     $data_grafik[$row['tanggal']] = $row['penjualan'];
 }
 
+// Ganti nama hari ke bahasa Indonesia.
 $nama_hari = [
     'Sun' => 'Min',
     'Mon' => 'Sen',
@@ -77,6 +82,7 @@ $nama_hari = [
 $grafik = [];
 $nilai_maksimum = 0;
 
+// Siapkan data untuk 7 hari, termasuk hari yang belum ada penjualan.
 for ($i = 6; $i >= 0; $i--) {
     $tanggal = date('Y-m-d', strtotime("-$i days"));
 
@@ -87,16 +93,17 @@ for ($i = 6; $i >= 0; $i--) {
         'penjualan' => $penjualan
     ];
 
+    // Cari penjualan tertinggi untuk menentukan tinggi batang grafik.
     if ($penjualan > $nilai_maksimum) {
         $nilai_maksimum = $penjualan;
     }
 }
 
-
 // =====================================
 // MENU TERLARIS
 // =====================================
 
+// Ambil tiga menu dengan jumlah terjual paling banyak.
 $query_terlaris = mysqli_query($conn, "
     SELECT
         detail_pesanan.nama_menu,
@@ -110,11 +117,11 @@ $query_terlaris = mysqli_query($conn, "
     LIMIT 3
 ");
 
-
 // =====================================
 // STOK MENIPIS
 // =====================================
 
+// Tampilkan bahan yang stoknya sudah mencapai atau kurang dari batas minimum.
 $query_stok = mysqli_query($conn, "
     SELECT nama_bahan, stok, satuan_dasar, batas_minimum
     FROM bahan
@@ -122,7 +129,8 @@ $query_stok = mysqli_query($conn, "
     ORDER BY stok ASC
 ");
 
-include 'includes/head.php';
+// Panggil file tampilan utama.
+include '../includes/head.php';
 ?>
 
 <div class="dashboard-page">
@@ -130,7 +138,7 @@ include 'includes/head.php';
     <!-- SIDEBAR -->
     <?php
     $active_page = 'dashboard';
-    include 'includes/sidebar.php';
+    include '../includes/sidebar.php';
     ?>
 
     <!-- KONTEN DASHBOARD -->
@@ -147,8 +155,7 @@ include 'includes/head.php';
             <span class="role-badge">Manajer</span>
         </header>
 
-
-        <!-- RINGKASAN -->
+        <!-- RINGKASAN PENJUALAN -->
         <section class="summary-section">
 
             <h2>Ringkasan Penjualan</h2>
@@ -157,39 +164,29 @@ include 'includes/head.php';
 
                 <div class="summary-card">
                     <p>Total Penjualan Bulan Ini</p>
-
                     <h3><?= rupiah($total_penjualan); ?></h3>
-
                     <span>Transaksi selesai bulan ini</span>
                 </div>
 
-
                 <div class="summary-card">
                     <p>Jumlah Pesanan</p>
-
                     <h3><?= number_format($jumlah_pesanan, 0, ',', '.'); ?></h3>
-
                     <span>Pesanan selesai bulan ini</span>
                 </div>
 
-
                 <div class="summary-card">
                     <p>Rata-rata Transaksi</p>
-
                     <h3><?= rupiah($rata_rata); ?></h3>
-
                     <span>Rata-rata nilai pesanan</span>
                 </div>
 
             </div>
         </section>
 
-
         <!-- GRAFIK DAN MENU TERLARIS -->
         <section class="dashboard-grid">
 
-
-            <!-- GRAFIK -->
+            <!-- GRAFIK PENJUALAN -->
             <div class="dashboard-card sales-chart">
 
                 <h2>Tren Penjualan</h2>
@@ -202,6 +199,7 @@ include 'includes/head.php';
                         <?php
                         $tinggi = 0;
 
+                        // Hitung tinggi batang berdasarkan penjualan tertinggi.
                         if ($nilai_maksimum > 0) {
                             $tinggi = ($item['penjualan'] / $nilai_maksimum) * 100;
                         }
@@ -225,7 +223,6 @@ include 'includes/head.php';
 
             </div>
 
-
             <!-- MENU TERLARIS -->
             <div class="dashboard-card">
 
@@ -235,6 +232,7 @@ include 'includes/head.php';
 
                     <?php
                     $nomor = 1;
+
                     while ($menu = mysqli_fetch_assoc($query_terlaris)):
                     ?>
 
@@ -268,7 +266,6 @@ include 'includes/head.php';
             </div>
 
         </section>
-
 
         <!-- STOK MENIPIS -->
         <section class="dashboard-card stock-section">
@@ -331,4 +328,6 @@ include 'includes/head.php';
 
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php
+include '../includes/footer.php';
+?>

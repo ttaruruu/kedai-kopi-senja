@@ -1,21 +1,21 @@
-
 <?php
 session_start();
 
+// Pastikan hanya manajer yang bisa membuka pengaturan
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
 $page_title = "Pengaturan";
 $active_page = "pengaturan";
 
-include '../includes/head.php';
+include '../../includes/head.php';
 ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="main-content">
 
@@ -38,11 +38,11 @@ include '../includes/head.php';
             <div class="profile-section">
 
                 <div class="profile-avatar">
-                    <?= strtoupper(substr($_SESSION['nama'], 0, 1)); ?>
+                    <?= strtoupper(substr($_SESSION['nama'] ?? 'M', 0, 1)); ?>
                 </div>
 
                 <div class="profile-info">
-                    <h3><?= htmlspecialchars($_SESSION['nama']); ?></h3>
+                    <h3><?= htmlspecialchars($_SESSION['nama'] ?? 'Manajer'); ?></h3>
                     <span>Manajer</span>
                 </div>
 
@@ -53,7 +53,7 @@ include '../includes/head.php';
             <div class="setting-detail">
                 <div>
                     <span>Nama Pengguna</span>
-                    <strong><?= htmlspecialchars($_SESSION['nama']); ?></strong>
+                    <strong><?= htmlspecialchars($_SESSION['nama'] ?? 'Manajer'); ?></strong>
                 </div>
 
                 <div>
@@ -78,16 +78,28 @@ include '../includes/head.php';
 
                 <div class="setting-form">
                     <label>Password Lama</label>
-                    <input type="password" name="password_lama"
-                           placeholder="Masukkan password lama" required>
+                    <input
+                        type="password"
+                        name="password_lama"
+                        placeholder="Masukkan password lama"
+                        required
+                    >
 
                     <label>Password Baru</label>
-                    <input type="password" name="password_baru"
-                           placeholder="Masukkan password baru" required>
+                    <input
+                        type="password"
+                        name="password_baru"
+                        placeholder="Masukkan password baru"
+                        required
+                    >
 
                     <label>Konfirmasi Password Baru</label>
-                    <input type="password" name="konfirmasi_password"
-                           placeholder="Ulangi password baru" required>
+                    <input
+                        type="password"
+                        name="konfirmasi_password"
+                        placeholder="Ulangi password baru"
+                        required
+                    >
                 </div>
 
                 <div class="setting-actions">
@@ -100,9 +112,8 @@ include '../includes/head.php';
 
         </div>
 
-        
     </main>
 
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

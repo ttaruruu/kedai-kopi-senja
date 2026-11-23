@@ -1,13 +1,14 @@
-
 <?php
 session_start();
-include '../config/database.php';
+include '../../config/database.php';
 
+// Pastikan yang masuk sudah login sebagai Manajer.
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
+// Cek ID bahan yang mau diedit.
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     header("Location: index.php");
     exit;
@@ -16,7 +17,10 @@ if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 $id = (int) $_GET['id'];
 $error = "";
 
-// Ambil data bahan
+
+// AMBIL DATA BAHAN
+
+// Ambil data bahan sesuai ID yang dipilih.
 $query = mysqli_prepare($conn, "SELECT * FROM bahan WHERE id = ?");
 mysqli_stmt_bind_param($query, "i", $id);
 mysqli_stmt_execute($query);
@@ -24,12 +28,15 @@ mysqli_stmt_execute($query);
 $result = mysqli_stmt_get_result($query);
 $bahan = mysqli_fetch_assoc($result);
 
+// Kalau bahan tidak ditemukan, kembali ke daftar bahan.
 if (!$bahan) {
     header("Location: index.php");
     exit;
 }
 
-// Proses perubahan data
+
+// PROSES PERUBAHAN DATA
+
 if (isset($_POST['simpan'])) {
     $nama_bahan = trim($_POST['nama_bahan']);
     $satuan_dasar = $_POST['satuan_dasar'];
@@ -39,6 +46,7 @@ if (isset($_POST['simpan'])) {
 
     $satuan_valid = ['g', 'ml', 'pcs'];
 
+    // Pastikan data terisi dan nilainya tidak negatif.
     if (
         $nama_bahan == "" ||
         !in_array($satuan_dasar, $satuan_valid) ||
@@ -51,6 +59,7 @@ if (isset($_POST['simpan'])) {
     ) {
         $error = "Periksa kembali data yang kamu masukkan.";
     } else {
+        // Simpan perubahan data bahan ke database.
         $update = mysqli_prepare(
             $conn,
             "UPDATE bahan SET
@@ -81,7 +90,7 @@ if (isset($_POST['simpan'])) {
         }
     }
 
-    // Tampilkan kembali input jika validasi gagal
+    // Tampilkan lagi input terakhir kalau validasi gagal.
     $bahan['nama_bahan'] = $nama_bahan;
     $bahan['satuan_dasar'] = $satuan_dasar;
     $bahan['stok'] = $stok;
@@ -92,12 +101,13 @@ if (isset($_POST['simpan'])) {
 $page_title = "Edit Bahan - Kedai Kopi Senja";
 $active_page = "bahan";
 
-include '../includes/head.php';
+// Ambil bagian tampilan dari folder utama.
+include '../../includes/head.php';
 ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="dashboard-content">
 
@@ -188,4 +198,4 @@ include '../includes/head.php';
     </main>
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

@@ -1,24 +1,24 @@
-
 <?php
 session_start();
-include '../config/database.php';
+require_once '../../config/database.php';
 
+// Pastikan hanya manajer yang bisa membuka halaman resep
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
 $page_title = "Data Resep";
 $active_page = "resep";
 
-/* AMBIL SEMUA MENU */
+// Ambil semua menu untuk pilihan dropdown
 $menu_query = mysqli_query($conn, "
     SELECT id, nama_menu
     FROM menu
     ORDER BY nama_menu ASC
 ");
 
-/* MENU YANG DIPILIH */
+// Ambil menu yang dipilih
 $menu_id = (int) ($_GET['menu_id'] ?? 0);
 
 if ($menu_id == 0) {
@@ -29,7 +29,7 @@ if ($menu_id == 0) {
     }
 }
 
-/* AMBIL DATA MENU TERPILIH */
+// Ambil detail menu yang sedang dipilih
 $menu = null;
 
 if ($menu_id > 0) {
@@ -46,7 +46,7 @@ if ($menu_id > 0) {
     $menu = mysqli_fetch_assoc($menu_result);
 }
 
-/* AMBIL BAHAN RESEP */
+// Ambil bahan resep sekaligus hitung estimasi HPP
 $resep_data = [];
 $total_hpp = 0;
 
@@ -71,6 +71,7 @@ if ($menu) {
 
     while ($row = mysqli_fetch_assoc($result)) {
 
+        // Hitung biaya bahan berdasarkan jumlah per porsi
         $biaya = (float) $row['jumlah'] *
                  (float) $row['harga_per_satuan'];
 
@@ -82,19 +83,19 @@ if ($menu) {
     }
 }
 
-include '../includes/head.php';
+include '../../includes/head.php';
 ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="main-content resep-page">
 
         <!-- HEADER -->
         <div class="page-header">
-                <h1>Data Resep</h1>
-                <span class="role-badge">Manajer</span>
+            <h1>Data Resep</h1>
+            <span class="role-badge">Manajer</span>
         </div>
 
         <!-- CARD RESEP -->
@@ -235,4 +236,4 @@ include '../includes/head.php';
 
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

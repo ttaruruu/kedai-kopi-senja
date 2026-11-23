@@ -1,12 +1,13 @@
-
 <?php
 session_start();
 
+// Pastikan halaman hanya bisa dibuka oleh kasir yang sudah login
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Kasir') {
     header("Location: ../login.php");
     exit;
 }
 
+// Judul halaman dan menu aktif di sidebar
 $page_title = "Pengaturan";
 $active_page = "pengaturan";
 

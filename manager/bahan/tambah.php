@@ -1,17 +1,18 @@
-
 <?php
 session_start();
-include '../config/database.php';
+include '../../config/database.php';
 
-// CEK LOGIN MANAJER
+// Pastikan yang masuk sudah login sebagai Manajer.
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
 $error = "";
 
+
 // PROSES SIMPAN BAHAN
+
 if (isset($_POST['simpan'])) {
 
     $nama_bahan = trim($_POST['nama_bahan'] ?? '');
@@ -20,7 +21,7 @@ if (isset($_POST['simpan'])) {
     $batas_minimum = $_POST['batas_minimum'] ?? '';
     $harga_per_satuan = $_POST['harga_per_satuan'] ?? '';
 
-    // VALIDASI
+    // Pastikan semua data terisi dan nilainya tidak negatif.
     if (
         $nama_bahan == "" ||
         $satuan_dasar == "" ||
@@ -37,7 +38,7 @@ if (isset($_POST['simpan'])) {
 
     } else {
 
-        // SIMPAN KE DATABASE
+        // Simpan bahan baru ke database.
         $query = mysqli_prepare(
             $conn,
             "INSERT INTO bahan
@@ -80,20 +81,22 @@ if (isset($_POST['simpan'])) {
     }
 }
 
+
 // INFORMASI HALAMAN
+
 $page_title = "Tambah Bahan - Kedai Kopi Senja";
 $active_page = "bahan";
 
-include '../includes/head.php';
+// Ambil bagian tampilan dari folder utama.
+include '../../includes/head.php';
 ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="dashboard-content">
 
-        <!-- HEADER -->
         <header class="dashboard-header">
 
             <div>
@@ -104,16 +107,12 @@ include '../includes/head.php';
 
         </header>
 
-
-        <!-- KONTEN FORM -->
         <section class="form-card">
 
             <div class="table-heading">
                 <h2>Informasi Bahan</h2>
             </div>
 
-
-            <!-- PESAN ERROR -->
             <?php if ($error != ""): ?>
 
                 <div class="form-error">
@@ -122,11 +121,8 @@ include '../includes/head.php';
 
             <?php endif; ?>
 
-
-            <!-- FORM TAMBAH BAHAN -->
             <form method="POST" class="form-bahan">
 
-                <!-- NAMA BAHAN -->
                 <div class="form-group">
 
                     <label for="nama_bahan">Nama Bahan</label>
@@ -142,8 +138,6 @@ include '../includes/head.php';
 
                 </div>
 
-
-                <!-- STOK -->
                 <div class="form-group">
 
                     <label for="stok">Stok</label>
@@ -163,8 +157,6 @@ include '../includes/head.php';
 
                 </div>
 
-
-                <!-- SATUAN -->
                 <div class="form-group">
 
                     <label for="satuan_dasar">Satuan</label>
@@ -196,8 +188,6 @@ include '../includes/head.php';
 
                 </div>
 
-
-                <!-- HARGA SUPPLIER -->
                 <div class="form-group">
 
                     <label for="harga_per_satuan">Harga Supplier (Rp)</label>
@@ -217,8 +207,6 @@ include '../includes/head.php';
 
                 </div>
 
-
-                <!-- BATAS MINIMUM -->
                 <div class="form-group">
 
                     <label for="batas_minimum">Stok Minimum</label>
@@ -238,8 +226,6 @@ include '../includes/head.php';
 
                 </div>
 
-
-                <!-- TOMBOL -->
                 <div class="form-action">
 
                     <a href="index.php" class="btn-secondary">
@@ -264,4 +250,4 @@ include '../includes/head.php';
 
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

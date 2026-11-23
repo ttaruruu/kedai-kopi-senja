@@ -1,15 +1,16 @@
-
 <?php
 session_start();
-include '../config/database.php';
+require_once '../../config/database.php';
 
+// Pastikan yang masuk memang manajer
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
 $id = (int) ($_GET['id'] ?? 0);
 
+// Ambil data menu yang mau diedit
 $query = mysqli_prepare($conn, "SELECT * FROM menu WHERE id = ?");
 mysqli_stmt_bind_param($query, "i", $id);
 mysqli_stmt_execute($query);
@@ -24,7 +25,7 @@ if (!$menu) {
 
 $error = "";
 
-// AMBIL KATEGORI
+// Ambil daftar kategori untuk pilihan dropdown
 $query_kategori = mysqli_query($conn, "
     SELECT * FROM master_kategori_menu
     ORDER BY nama_kategori ASC
@@ -38,13 +39,13 @@ while ($row = mysqli_fetch_assoc($query_kategori)) {
 
 if (isset($_POST['simpan'])) {
 
-    $nama_menu = trim($_POST['nama_menu']);
-    $deskripsi = trim($_POST['deskripsi']);
-    $harga = $_POST['harga'];
-    $status = $_POST['status'];
+    $nama_menu = trim($_POST['nama_menu'] ?? '');
+    $deskripsi = trim($_POST['deskripsi'] ?? '');
+    $harga = $_POST['harga'] ?? '';
+    $status = $_POST['status'] ?? '';
     $kode_kategori = $_POST['kode_kategori'] ?? '';
 
-    // CEK KATEGORI
+    // Pastikan kategori yang dipilih memang tersedia
     $cek_kategori = mysqli_prepare(
         $conn,
         "SELECT nama_kategori FROM master_kategori_menu WHERE kode_kategori = ?"
@@ -66,6 +67,7 @@ if (isset($_POST['simpan'])) {
         $error = "Periksa kembali data menu yang dimasukkan.";
     } else {
 
+        // Simpan perubahan data menu
         $update = mysqli_prepare(
             $conn,
             "UPDATE menu
@@ -99,6 +101,7 @@ if (isset($_POST['simpan'])) {
     }
 }
 
+// Kalau validasi gagal, tampilkan lagi data yang tadi diisi
 $nama_value = $_POST['nama_menu'] ?? $menu['nama_menu'];
 $deskripsi_value = $_POST['deskripsi'] ?? $menu['deskripsi'];
 $harga_value = $_POST['harga'] ?? $menu['harga'];
@@ -108,12 +111,12 @@ $kategori_value = $_POST['kode_kategori'] ?? $menu['kode_kategori'];
 $page_title = "Edit Menu - Kedai Kopi Senja";
 $active_page = "menu";
 
-include '../includes/head.php';
+include '../../includes/head.php';
 ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="dashboard-content">
 
@@ -243,4 +246,4 @@ include '../includes/head.php';
 
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

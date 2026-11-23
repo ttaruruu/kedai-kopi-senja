@@ -1,7 +1,7 @@
-
 <?php
 session_start();
 
+// Pastikan hanya kasir yang bisa membatalkan pesanan
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Kasir') {
     header("Location: ../login.php");
     exit;
@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Ambil ID pesanan dari form
 $id = (int) ($_POST['id'] ?? 0);
 
+// Pastikan ID pesanan valid
 if ($id <= 0) {
     header("Location: index.php?pesanan=gagal");
     exit;
@@ -90,7 +91,7 @@ try {
         mysqli_stmt_close($stmt);
     }
 
-    // Tandai batal dan reset penanda stok agar tidak dianggap masih terpotong
+    // Ubah status pesanan dan reset penanda stok
     $stmt = mysqli_prepare($conn, "
         UPDATE pesanan
         SET status = 'Dibatalkan',
@@ -101,6 +102,7 @@ try {
     mysqli_stmt_bind_param($stmt, "i", $id);
     mysqli_stmt_execute($stmt);
 
+    // Pastikan perubahan status berhasil
     if (mysqli_stmt_affected_rows($stmt) <= 0) {
         throw new Exception("Gagal membatalkan pesanan.");
     }

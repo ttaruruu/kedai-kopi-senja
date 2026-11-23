@@ -1,21 +1,22 @@
-
 <?php
 session_start();
 
+// Pastikan hanya manajer yang bisa membuka halaman ini
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
-require_once '../config/database.php';
+require_once '../../config/database.php';
 
 // Buat tabel riwayat jika belum tersedia
 $buat_tabel = mysqli_query($conn, "
     CREATE TABLE IF NOT EXISTS stok_masuk (
         id INT AUTO_INCREMENT PRIMARY KEY,
         bahan_id INT NOT NULL,
-        tanggal DATE NOT NULL,
         jumlah DECIMAL(12,2) NOT NULL,
+        keterangan VARCHAR(255) NOT NULL,
+        tanggal_masuk DATETIME NOT NULL,
         harga DECIMAL(12,2) NOT NULL,
         total DECIMAL(15,2) NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -26,9 +27,7 @@ if (!$buat_tabel) {
     die("Gagal membuat tabel riwayat: " . mysqli_error($conn));
 }
 
-// PROSES SIMPAN STOK MASUK
-
-// PROSES SIMPAN STOK MASUK
+// Proses penyimpanan stok masuk
 if (isset($_POST['simpan'])) {
 
     $tanggal = $_POST['tanggal'] ?? '';
@@ -41,8 +40,8 @@ if (isset($_POST['simpan'])) {
         $bahan_id <= 0 ||
         !is_numeric($jumlah_input) ||
         !is_numeric($harga_input) ||
-        (float)$jumlah_input <= 0 ||
-        (float)$harga_input < 0
+        (float) $jumlah_input <= 0 ||
+        (float) $harga_input < 0
     ) {
         $_SESSION['pesan_stok'] = "Data stok masuk tidak valid.";
         $_SESSION['tipe_stok'] = "error";
@@ -50,15 +49,16 @@ if (isset($_POST['simpan'])) {
         exit;
     }
 
-    $jumlah = (float)$jumlah_input;
-    $harga = (float)$harga_input;
+    // Hitung jumlah dan total pembelian
+    $jumlah = (float) $jumlah_input;
+    $harga = (float) $harga_input;
     $total = $jumlah * $harga;
 
     try {
 
         mysqli_begin_transaction($conn);
 
-        // Cek bahan
+        // Pastikan bahan tersedia sebelum stok ditambahkan
         $cek = mysqli_prepare(
             $conn,
             "SELECT id FROM bahan WHERE id = ? FOR UPDATE"
@@ -78,7 +78,7 @@ if (isset($_POST['simpan'])) {
 
         mysqli_stmt_close($cek);
 
-        // Tambahkan stok dan perbarui harga
+        // Tambahkan stok dan perbarui harga bahan
         $update = mysqli_prepare(
             $conn,
             "UPDATE bahan
@@ -104,7 +104,7 @@ if (isset($_POST['simpan'])) {
 
         mysqli_stmt_close($update);
 
-        // Simpan riwayat sesuai kolom tabel yang sudah ada
+        // Simpan transaksi ke riwayat stok masuk
         $keterangan = "Penambahan stok";
         $tanggal_masuk = $tanggal . " 00:00:00";
 
@@ -136,6 +136,7 @@ if (isset($_POST['simpan'])) {
 
         mysqli_stmt_close($insert);
 
+        // Simpan semua perubahan sekaligus
         mysqli_commit($conn);
 
         $_SESSION['pesan_stok'] = "Stok berhasil ditambahkan dan riwayat tersimpan.";
@@ -143,6 +144,7 @@ if (isset($_POST['simpan'])) {
 
     } catch (Throwable $e) {
 
+        // Batalkan perubahan kalau ada proses yang gagal
         mysqli_rollback($conn);
 
         $_SESSION['pesan_stok'] = "Gagal: " . $e->getMessage();
@@ -153,8 +155,7 @@ if (isset($_POST['simpan'])) {
     exit;
 }
 
-
-// Ambil data bahan
+// Ambil daftar bahan untuk pilihan dropdown
 $query_bahan = mysqli_query(
     $conn,
     "SELECT id, nama_bahan, satuan_dasar, harga_per_satuan
@@ -182,12 +183,12 @@ if (!$query_riwayat) {
 $page_title = "Stok Masuk";
 $active_page = "stok";
 
-include '../includes/head.php';
+include '../../includes/head.php';
 ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="main-content">
 
@@ -336,15 +337,24 @@ include '../includes/head.php';
                             <?php while ($riwayat = mysqli_fetch_assoc($query_riwayat)) : ?>
                                 <tr>
                                     <td><?= $no++; ?></td>
-                                    <td><?= date('d-m-Y', strtotime($riwayat['tanggal_masuk'])); ?></td>
-                                    <td><?= htmlspecialchars($riwayat['nama_bahan']); ?></td>
+
+                                    <td>
+                                        <?= date('d-m-Y', strtotime($riwayat['tanggal_masuk'])); ?>
+                                    </td>
+
+                                    <td>
+                                        <?= htmlspecialchars($riwayat['nama_bahan']); ?>
+                                    </td>
+
                                     <td>
                                         <?= number_format($riwayat['jumlah'], 2, ',', '.'); ?>
                                         <?= htmlspecialchars($riwayat['satuan_dasar']); ?>
                                     </td>
+
                                     <td>
                                         Rp <?= number_format($riwayat['harga'], 0, ',', '.'); ?>
                                     </td>
+
                                     <td>
                                         Rp <?= number_format($riwayat['total'], 0, ',', '.'); ?>
                                     </td>
@@ -371,6 +381,7 @@ include '../includes/head.php';
 </div>
 
 <script>
+// Isi satuan dan harga otomatis saat bahan dipilih
 const bahanSelect = document.getElementById('bahan_id');
 const satuanInput = document.getElementById('satuan');
 const hargaInput = document.getElementById('harga');
@@ -382,6 +393,7 @@ bahanSelect.addEventListener('change', function () {
     hargaInput.value = option.dataset.harga || '';
 });
 
+// Kosongkan satuan saat form di-reset
 document.querySelector('form').addEventListener('reset', function () {
     setTimeout(function () {
         satuanInput.value = '';
@@ -389,4 +401,4 @@ document.querySelector('form').addEventListener('reset', function () {
 });
 </script>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

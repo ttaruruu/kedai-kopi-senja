@@ -1,62 +1,61 @@
-
 <?php
 session_start();
-include '../config/database.php';
+include '../../config/database.php';
 
+// Pastikan yang masuk sudah login sebagai Manajer.
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
 $page_title = "Data Bahan - Kedai Kopi Senja";
 $active_page = "bahan";
 
+// Ambil semua data bahan, urut dari yang terbaru.
 $query = mysqli_query($conn, "SELECT * FROM bahan ORDER BY id DESC");
 ?>
 
-<?php include '../includes/head.php'; ?>
+<?php include '../../includes/head.php'; ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="dashboard-content">
 
-    <?php if (isset($_SESSION['pesan_supplier'])): ?>
-        <div class="supplier-alert <?= $_SESSION['tipe_supplier'] == 'success' ? 'success' : 'error'; ?>">
-            <?= htmlspecialchars($_SESSION['pesan_supplier']); ?>
-        </div>
+        <?php if (isset($_SESSION['pesan_supplier'])): ?>
+            <div class="supplier-alert <?= $_SESSION['tipe_supplier'] == 'success' ? 'success' : 'error'; ?>">
+                <?= htmlspecialchars($_SESSION['pesan_supplier']); ?>
+            </div>
 
-        <?php
-        unset($_SESSION['pesan_supplier']);
-        unset($_SESSION['tipe_supplier']);
-        ?>
-    <?php endif; ?>
+            <?php
+            // Hapus pesan supaya tidak muncul lagi saat halaman dibuka ulang.
+            unset($_SESSION['pesan_supplier']);
+            unset($_SESSION['tipe_supplier']);
+            ?>
+        <?php endif; ?>
 
-        <!-- HEADER PUTIH -->
         <header class="dashboard-header">
             <h1>Data Bahan</h1>
             <span class="role-badge">Manajer</span>
         </header>
 
-
-        <!-- KONTEN TABEL -->
         <section class="content-card">
 
             <div class="card-header">
-    <h2>Daftar Bahan</h2>
+                <h2>Daftar Bahan</h2>
 
-    <div class="header-actions">
-        <a href="sinkronkan.php" class="btn-secondary"
-           onclick="return confirm('Sinkronkan harga semua bahan dari supplier?')">
-            Sinkronkan Harga
-        </a>
+                <div class="header-actions">
+                    <a href="sinkronkan.php" class="btn-secondary"
+                       onclick="return confirm('Sinkronkan harga semua bahan dari supplier?')">
+                        Sinkronkan Harga
+                    </a>
 
-        <a href="tambah.php" class="btn-primary">
-            + Tambah Bahan
-        </a>
-    </div>
-</div>
+                    <a href="tambah.php" class="btn-primary">
+                        + Tambah Bahan
+                    </a>
+                </div>
+            </div>
 
             <div class="table-wrapper">
                 <table>
@@ -114,7 +113,6 @@ $query = mysqli_query($conn, "SELECT * FROM bahan ORDER BY id DESC");
         </section>
 
     </main>
-
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

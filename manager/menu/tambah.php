@@ -1,35 +1,36 @@
-
 <?php
 session_start();
-include '../config/database.php';
+require_once '../../config/database.php';
 
+// Pastikan hanya manajer yang bisa menambahkan menu
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
 $error = "";
 
-// AMBIL KATEGORI
+// Ambil daftar kategori untuk pilihan dropdown
 $query_kategori = mysqli_query($conn, "
     SELECT * FROM master_kategori_menu
     ORDER BY nama_kategori ASC
 ");
 
 $kategori_list = [];
+
 while ($row = mysqli_fetch_assoc($query_kategori)) {
     $kategori_list[] = $row;
 }
 
 if (isset($_POST['simpan'])) {
 
-    $nama_menu = trim($_POST['nama_menu']);
-    $deskripsi = trim($_POST['deskripsi']);
-    $harga = $_POST['harga'];
-    $status = $_POST['status'];
+    $nama_menu = trim($_POST['nama_menu'] ?? '');
+    $deskripsi = trim($_POST['deskripsi'] ?? '');
+    $harga = $_POST['harga'] ?? '';
+    $status = $_POST['status'] ?? '';
     $kode_kategori = $_POST['kode_kategori'] ?? '';
 
-    // VALIDASI KATEGORI
+    // Pastikan kategori yang dipilih memang tersedia
     $cek_kategori = mysqli_prepare(
         $conn,
         "SELECT nama_kategori FROM master_kategori_menu WHERE kode_kategori = ?"
@@ -51,6 +52,7 @@ if (isset($_POST['simpan'])) {
         $error = "Periksa kembali data menu yang dimasukkan.";
     } else {
 
+        // Simpan data menu baru ke database
         $query = mysqli_prepare(
             $conn,
             "INSERT INTO menu
@@ -78,6 +80,7 @@ if (isset($_POST['simpan'])) {
     }
 }
 
+// Pertahankan isian kalau validasi gagal
 $nama_value = $_POST['nama_menu'] ?? '';
 $deskripsi_value = $_POST['deskripsi'] ?? '';
 $harga_value = $_POST['harga'] ?? '';
@@ -87,12 +90,12 @@ $kategori_value = $_POST['kode_kategori'] ?? '';
 $page_title = "Tambah Menu - Kedai Kopi Senja";
 $active_page = "menu";
 
-include '../includes/head.php';
+include '../../includes/head.php';
 ?>
 
 <div class="dashboard-page">
 
-    <?php include '../includes/sidebar.php'; ?>
+    <?php include '../../includes/sidebar.php'; ?>
 
     <main class="dashboard-content">
 
@@ -222,4 +225,4 @@ include '../includes/head.php';
 
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../../includes/footer.php'; ?>

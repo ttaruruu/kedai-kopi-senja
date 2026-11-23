@@ -1,15 +1,17 @@
-
 <?php
 session_start();
-require_once '../config/database.php';
-require_once '../config/api.php';
+require_once '../../config/database.php';
+require_once '../../config/api.php';
 
+// Pastikan yang masuk sudah login sebagai Manajer.
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Manajer') {
-    header("Location: ../login.php");
+    header("Location: ../../login.php");
     exit;
 }
 
-// Ambil data dari supplier
+
+// AMBIL DATA DARI SUPPLIER
+
 $hasil = ambilHargaBahanSupplier();
 
 if (!$hasil['success']) {
@@ -20,7 +22,9 @@ if (!$hasil['success']) {
     exit;
 }
 
-// Validasi tanggal supplier
+
+// VALIDASI TANGGAL SUPPLIER
+
 $tanggal = $hasil['diperbarui'] ?? '';
 
 $date = DateTime::createFromFormat('!Y-m-d', $tanggal);
@@ -38,9 +42,19 @@ $tanggalUpdate = $date->format('Y-m-d') . ' 00:00:00';
 $berhasil = 0;
 $gagal = 0;
 
+
 try {
     mysqli_begin_transaction($conn);
 
+    // Cek dulu apakah kode bahan dan satuannya ada di database.
+    $cek = mysqli_prepare(
+        $conn,
+        "SELECT id FROM bahan
+         WHERE kode = ? AND satuan_dasar = ?
+         LIMIT 1"
+    );
+
+    // Update harga bahan yang cocok dengan data supplier.
     $stmt = mysqli_prepare(
         $conn,
         "UPDATE bahan
@@ -54,13 +68,24 @@ try {
         $satuan = $bahan['satuan_dasar'] ?? '';
         $harga = $bahan['harga_per_satuan'] ?? null;
 
-        // Pastikan data supplier lengkap dan valid
+        // Pastikan data supplier lengkap dan nilainya valid.
         if (
             $kode === '' ||
             !in_array($satuan, ['g', 'ml', 'pcs'], true) ||
             !is_numeric($harga) ||
             $harga < 0
         ) {
+            $gagal++;
+            continue;
+        }
+
+        // Lewati data kalau bahan tidak ditemukan atau satuannya berbeda.
+        mysqli_stmt_bind_param($cek, "ss", $kode, $satuan);
+        mysqli_stmt_execute($cek);
+
+        $dataBahan = mysqli_stmt_get_result($cek);
+
+        if (mysqli_num_rows($dataBahan) == 0) {
             $gagal++;
             continue;
         }
@@ -77,14 +102,12 @@ try {
         );
 
         mysqli_stmt_execute($stmt);
-
-        // Hanya menghitung bahan yang ditemukan dan cocok satuannya
-        if (mysqli_stmt_affected_rows($stmt) >= 0) {
-            $berhasil++;
-        }
+        $berhasil++;
     }
 
+    mysqli_stmt_close($cek);
     mysqli_stmt_close($stmt);
+
     mysqli_commit($conn);
 
     $_SESSION['pesan_supplier'] =
@@ -94,6 +117,7 @@ try {
 
 } catch (Throwable $e) {
 
+    // Batalkan semua perubahan kalau ada proses yang gagal.
     mysqli_rollback($conn);
 
     $_SESSION['pesan_supplier'] =

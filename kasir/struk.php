@@ -1,7 +1,7 @@
-
 <?php
 session_start();
 
+// Pastikan halaman hanya bisa dibuka oleh kasir yang sudah login
 if (!isset($_SESSION['id']) || $_SESSION['role'] != 'Kasir') {
     header("Location: ../login.php");
     exit;
@@ -12,15 +12,16 @@ include '../config/database.php';
 $page_title = "Detail Struk Transaksi";
 $active_page = "pesanan";
 
-// Ambil ID pesanan
+// Ambil ID pesanan dari URL
 $id = (int) ($_GET['id'] ?? 0);
 
+// Kalau ID tidak valid, kembali ke daftar pesanan
 if ($id <= 0) {
     header("Location: index.php");
     exit;
 }
 
-// Ambil data pesanan
+// Ambil data utama pesanan berdasarkan ID
 $stmt = mysqli_prepare($conn, "
     SELECT *
     FROM pesanan
@@ -35,12 +36,13 @@ $pesanan = mysqli_fetch_assoc($result);
 
 mysqli_stmt_close($stmt);
 
+// Hentikan halaman kalau pesanan tidak ditemukan
 if (!$pesanan) {
     echo "Pesanan tidak ditemukan.";
     exit;
 }
 
-// Ambil detail menu pesanan
+// Ambil daftar menu yang ada di dalam pesanan
 $stmt_detail = mysqli_prepare($conn, "
     SELECT nama_menu, harga, jumlah, subtotal
     FROM detail_pesanan
@@ -53,21 +55,22 @@ mysqli_stmt_execute($stmt_detail);
 
 $detail = mysqli_stmt_get_result($stmt_detail);
 
-// Format nomor transaksi
+// Buat nomor transaksi dari tanggal dan ID pesanan
 $nomor_transaksi = 'TRX-' .
     date('ymd', strtotime($pesanan['tanggal_pesanan'])) .
     '-' .
     str_pad($pesanan['id'], 3, '0', STR_PAD_LEFT);
 
-// Format meja
+// Ubah nomor meja ke format dua digit
 $nomor_meja = 'Meja ' . sprintf('%02d', $pesanan['nomor_meja']);
 
-// Format tanggal
+// Ubah format tanggal agar lebih mudah dibaca
 $tanggal = date(
     'd M Y, H.i',
     strtotime($pesanan['tanggal_pesanan'])
 ) . ' WIB';
 
+// Biar semua nominal uang tampil dalam format rupiah
 function rupiah($angka) {
     return 'Rp ' . number_format((float) $angka, 0, ',', '.');
 }
@@ -259,6 +262,7 @@ include '../includes/head.php';
         background: white !important;
     }
 
+    /* Sembunyikan bagian navigasi dan tombol saat dicetak */
     .kasir-sidebar,
     .kasir-topbar,
     .receipt-buttons,
@@ -266,6 +270,7 @@ include '../includes/head.php';
         display: none !important;
     }
 
+    /* Atur halaman supaya struk memenuhi area cetak */
     .kasir-layout,
     .kasir-main,
     .receipt-page {
@@ -427,6 +432,7 @@ include '../includes/head.php';
 </div>
 
 <?php
+// Tutup statement detail setelah data selesai ditampilkan
 mysqli_stmt_close($stmt_detail);
 include '../includes/footer.php';
 ?>

@@ -1,14 +1,13 @@
-
 <?php
 session_start();
 include 'config/database.php';
 
-// Jika sudah login, arahkan sesuai peran
+// Kalau sudah login, langsung arahkan sesuai peran
 if (isset($_SESSION['id'])) {
     if ($_SESSION['role'] == 'Manajer') {
-        header("Location: manajer.php");
+        header("Location: manager/index.php");
     } else {
-        header("Location: index.php");
+        header("Location: kasir/index.php");
     }
     exit;
 }
@@ -17,35 +16,47 @@ $error = "";
 
 // Proses login
 if (isset($_POST['login'])) {
-    $username = trim($_POST['username']);
-    $password = $_POST['password'];
-    $role = $_POST['role'];
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $role = $_POST['role'] ?? '';
 
-    $query = mysqli_prepare($conn, "SELECT * FROM users WHERE username = ? AND role = ?");
-    mysqli_stmt_bind_param($query, "ss", $username, $role);
-    mysqli_stmt_execute($query);
+    $query = mysqli_prepare(
+        $conn,
+        "SELECT * FROM users WHERE username = ? AND role = ?"
+    );
 
-    $result = mysqli_stmt_get_result($query);
-    $user = mysqli_fetch_assoc($result);
+    if ($query) {
+        mysqli_stmt_bind_param($query, "ss", $username, $role);
+        mysqli_stmt_execute($query);
 
-    if ($user && password_verify($password, $user['password'])) {
+        $result = mysqli_stmt_get_result($query);
+        $user = mysqli_fetch_assoc($result);
 
-        session_regenerate_id(true);
+        if ($user && password_verify($password, $user['password'])) {
 
-        $_SESSION['id'] = $user['id'];
-        $_SESSION['nama'] = $user['nama'];
-        $_SESSION['role'] = $user['role'];
+            // Perbarui ID session setelah login berhasil
+            session_regenerate_id(true);
 
-        // Arahkan berdasarkan peran
-        if ($user['role'] == 'Manajer') {
-            header("Location: manajer.php");
+            $_SESSION['id'] = $user['id'];
+            $_SESSION['nama'] = $user['nama'];
+            $_SESSION['role'] = $user['role'];
+
+            // Arahkan ke halaman sesuai peran
+            if ($user['role'] == 'Manajer') {
+                header("Location: manager/index.php");
+            } else {
+                header("Location: kasir/index.php");
+            }
+            exit;
+
         } else {
-            header("Location: kasir/index.php");
+            $error = "Username, password, atau peran salah.";
         }
-        exit;
+
+        mysqli_stmt_close($query);
 
     } else {
-        $error = "Username, password, atau peran salah.";
+        $error = "Terjadi kesalahan saat memproses login.";
     }
 }
 
