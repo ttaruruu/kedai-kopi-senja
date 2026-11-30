@@ -1,3 +1,4 @@
+
 <?php
 
 // Ambil daftar harga bahan dari layanan supplier
@@ -11,7 +12,11 @@ function ambilHargaBahanSupplier()
     );
 
     // Pastikan alamat layanan dan API key tersedia
-    if (!$config || empty($config['LAYANAN_URL']) || empty($config['LAYANAN_API_KEY'])) {
+    if (
+        !$config ||
+        empty($config['LAYANAN_URL']) ||
+        empty($config['LAYANAN_API_KEY'])
+    ) {
         return [
             'success' => false,
             'data' => [],
@@ -32,7 +37,6 @@ function ambilHargaBahanSupplier()
             'X-API-Key: ' . $config['LAYANAN_API_KEY'],
             'Accept: application/json'
         ],
-        // Batasi waktu tunggu supaya proses tidak terlalu lama
         CURLOPT_CONNECTTIMEOUT => 5,
         CURLOPT_TIMEOUT => 15
     ]);
@@ -40,11 +44,10 @@ function ambilHargaBahanSupplier()
     // Kirim permintaan dan ambil hasil respons dari API
     $response = curl_exec($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $curlError = curl_error($ch);
 
     curl_close($ch);
 
-    // Periksa apakah permintaan berhasil mendapat respons HTTP 200
+    // Periksa apakah permintaan berhasil
     if ($response === false || $httpCode != 200) {
         return [
             'success' => false,
